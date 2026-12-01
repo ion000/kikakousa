@@ -52,7 +52,7 @@ h3{font-size:14px;font-weight:700;color:var(--mute);margin:14px 0 6px}
 .ctl label{display:block;font-size:14px;font-weight:500}
 .ctl output{float:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--feat);cursor:pointer}
-.ver{border-radius:8px;padding:10px 14px;font-weight:700;line-height:1.35;min-height:60px}
+.ver{border-radius:8px;padding:10px 14px;font-weight:700;line-height:1.35;min-height:88px;display:flex;flex-direction:column;justify-content:center}
 .ver.ok{background:color-mix(in srgb,var(--feat) 14%,var(--bg));color:var(--feat)}
 .ver.ng{background:var(--zone);color:#fff}
 .ver span{display:block;font-weight:500;font-size:13px;font-variant-numeric:tabular-nums}
@@ -112,7 +112,7 @@ footer{font-size:14px;color:var(--mute)}
 .fc rect{fill:var(--bg);stroke:var(--ink);stroke-width:1.3}
 @media(max-width:700px){.dwg{grid-template-columns:minmax(0,1fr)}}
 .mlist{list-style:none;padding:0;margin:16px 0}.mlist li{border-top:3px solid var(--zone);padding:8px 0 12px}.mlist b{display:block}
-.mctl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}@media(max-width:600px){.mctl{grid-template-columns:minmax(0,1fr)}}.mt{width:100%}.mob{display:none}@media(max-width:600px){.mob{display:table}.dsk{display:none}}.mt td,.mt th{text-align:right}.mt td:first-child,.mt th:first-child{text-align:left}.mt tr.on td{background:color-mix(in srgb,var(--feat) 14%,var(--bg));font-weight:700}
+.mctl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}@media(max-width:600px){.mctl{grid-template-columns:minmax(0,1fr)}}.mt{width:100%}.mx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:36px;padding-top:24px;border-top:1.5px solid var(--ink)}@media(max-width:700px){.mx{grid-template-columns:minmax(0,1fr)}}.mt2 td,.mt2 th{white-space:nowrap}.mob{display:none}@media(max-width:600px){.mob{display:table}.dsk{display:none}}.mt td,.mt th{text-align:right}.mt td:first-child,.mt th:first-child{text-align:left}.mt tr.on td{background:color-mix(in srgb,var(--feat) 14%,var(--bg));font-weight:700}
 @media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}.pick{display:flex;overflow-x:auto;gap:6px;padding-bottom:8px;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scroll-snap-type:x proximity;scrollbar-width:thin}.grp{display:flex;gap:6px}.grp h3{display:none}.k{scroll-snap-align:start}.grp,.grp .bs,.k{flex:none}.grp .bs{display:flex;gap:6px}.k{padding:6px 12px}.ctl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ver{grid-column:1/-1}}
 @media(max-width:600px){.fig{min-height:320px}.ctl{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}}
 </style>
@@ -216,6 +216,30 @@ footer{font-size:14px;color:var(--mute)}
 <div class="ver" id="mver" style="margin-top:12px" aria-live="polite"></div>
 <table class="mt mob" style="margin-top:16px"><thead><tr><th>穴径</th><th>ボーナス</th><th>使える位置度</th></tr></thead><tbody class="mtb"></tbody></table>
 
+</div>
+</div>
+<div class="mx">
+<div>
+<h3 class="dh" style="margin-top:0">Ⓜ の意味</h3>
+<p><b>M は Maximum Material（最大実体）</b>の頭文字です。最大実体状態とは、寸法公差の範囲内で部品の材料がいちばん多くなる状態のことで、穴なら最も小さく、軸なら最も太く仕上がったときを指します。</p>
+<div class="scroll"><table class="mt2"><thead><tr><th>形体</th><th>最大実体寸法</th><th>例</th></tr></thead><tbody>
+<tr><td>穴（内側の形体）</td><td>許される最小の径</td><td>φ10 <sup>+0.1</sup><sub>0</sub> → φ10.00</td></tr>
+<tr><td>軸（外側の形体）</td><td>許される最大の径</td><td>φ10 <sup>0</sup><sub>−0.1</sub> → φ10.00</td></tr>
+</tbody></table></div>
+<p>記入枠では、公差値の後ろに Ⓜ を書きます。「公差値は最大実体のときの値で、そこから離れて仕上がった分だけ公差を増やしてよい」という意味です。データム記号の後ろに付けると、データム側の大きさのばらつきも考慮できます。</p>
+<div class="bigframe" style="font-size:clamp(20px,3.4vw,28px);margin:6px 0 4px" aria-label="位置度 φ0.1 最大実体 データム A B"><span id="mfs"></span><span>φ0.1 Ⓜ</span><span>A</span><span>B</span></div>
+<p style="margin-top:10px">ゲージピンの太さ φ9.9（＝最大実体寸法 10.0 − 位置度 0.1）は「最大実体実効寸法」と呼ばれます。穴が最小径で、位置も許容いっぱいにずれたときでも必ず残る通り道の太さで、相手のボルトがこれより細ければ必ず入ります。軸の場合は 最大実体寸法 ＋ 幾何公差 になります。根拠の規格は JIS B 0023（ISO 2692 に対応）です。</p>
+</div>
+<div>
+<h3 class="dh" style="margin-top:0">使用例</h3>
+<ul class="mlist">
+<li><b>ボルトで締結する通し穴の位置度</b>2枚の板やフランジのボルト穴。穴が大きく仕上がればボルトとのすき間が増えるので、位置ずれを多めに許しても組み付けられます。</li>
+<li><b>すきまばめのピンと穴</b>位置決めピンや段付きピンが相手の穴に入ればよい場合。ピン側の位置度や真直度に Ⓜ を付けます。</li>
+<li><b>軸の真直度</b>φ10 の軸に「真直度 φ0.05 Ⓜ」とすると、細く仕上がった軸ほど曲がりを多く許せます。相手の穴に入るかどうかが基準になります。</li>
+<li><b>機能ゲージで検査したいとき</b>φ9.9 のピンを立てた治具に入るかどうかで、寸法と位置をまとめて素早く合否判定できます。</li>
+</ul>
+<p style="margin:4px 0 2px"><b>向かない場所</b></p>
+<p style="margin:0">圧入部、シール面、歯車の中心距離や軸受の位置など、すき間ではなく位置そのものの精度が機能を決める部分。穴が大きく仕上がっても位置を緩めてはいけないので、Ⓜ を付けずに指示します。</p>
 </div>
 </div>
 </div></section>
@@ -324,7 +348,7 @@ let cur='straight';try{cur=localStorage.getItem('gdt-cur')||cur}catch(e){}
 if(!C.find(c=>c.id==cur))cur='straight';
 const groups=[...new Set(C.map(c=>c.cat))];
 $('#pick').innerHTML=groups.map(g=>`<div class="grp"><h3>${g}</h3><div class="bs">${C.filter(c=>c.cat==g).map(c=>`<button type="button" class="k" id="k-${c.id}" data-id="${c.id}" aria-pressed="false">${sv(c.id)}${c.nm}</button>`).join('')}</div></div>`).join('');
-$('#bfs').innerHTML=sv('pos');
+$('#bfs').innerHTML=sv('pos');$('#mfs').innerHTML=sv('pos');
 $('#tb').innerHTML=C.map(c=>`<tr><td data-l="分類">${c.cat}</td><td data-l="記号">${sv(c.id)}</td><td data-l="名称"><b>${c.nm}</b></td><td data-l="データム">${c.ds}</td><td data-l="公差域">${c.zs}</td></tr>`).join('');
 const s=$('#sv'),fig=$('#fig'),tt=$('#tt'),ee=$('#ee');
 const draw2=()=>{const W=fig.clientWidth,H=fig.clientHeight,k=Math.min(500,H*1.2),t=+tt.value,e=+ee.value;s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=D[cur](W,H,t*k,e*k,t,k);
@@ -496,7 +520,7 @@ document.querySelectorAll('.k').forEach(b=>b.setAttribute('aria-pressed',b.datas
 $('#cat').textContent=c.cat+(c.dat.length?'（データムあり）':'（データムなし）');$('#nm').textContent=c.nm;
 $('#fr').innerHTML=`<span>${sv(c.id)}</span><span>${c.phi?'φ':''}${t.toFixed(2)}</span>`+c.dat.map(x=>`<span>${x}</span>`).join('');
 $('#to').textContent=t.toFixed(2)+' mm';$('#eo').textContent=e.toFixed(3)+' mm';$('#el').firstChild.nodeValue=c.err+' ';
-const v=$('#ver');v.className='ver '+(ok?'ok':'ng');v.innerHTML=(ok?'合格：公差域に収まっている':'不合格：公差域からはみ出している')+`<span>誤差 ${e.toFixed(3)} ${ok?'≤':'>'} 公差 ${t.toFixed(2)} mm</span>`;
+const v=$('#ver');v.className='ver '+(ok?'ok':'ng');v.innerHTML=(ok?'合格：公差域の中に収まっている':'不合格：公差域からはみ出している')+`<span>誤差 ${e.toFixed(3)} ${ok?'≤':'>'} 公差 ${t.toFixed(2)} mm</span>`;
 $('#ex').innerHTML=[['規制するもの',c.what],['公差域',c.zone],['データム',c.ds],['よく使う場所',c.use],['ポイント',c.tip]].map(r=>`<div><h4>${r[0]}</h4><p>${r[1]}</p></div>`).join('');draw();dwg()};
 $('#pick').addEventListener('click',ev=>{const b=ev.target.closest('.k');if(!b)return;cur=b.dataset.id;try{localStorage.setItem('gdt-cur',cur)}catch(e){}panel()});
 tt.addEventListener('input',panel);ee.addEventListener('input',panel);
