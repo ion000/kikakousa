@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ion000.github.io/kikakousa/sitemap.xml
