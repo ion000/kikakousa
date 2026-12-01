@@ -17,5 +17,5 @@
 
 ## 著作権
 
-© 2026 Kazuki. All rights reserved.
+© 2026 Kazuki Suzawa. All rights reserved.
 本リポジトリの文章・図・プログラムの無断転載・複製・改変・再配布を禁じます。詳しくは [LICENSE](LICENSE) を参照してください。
