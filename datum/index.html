@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>なぜデータムが必要なのか｜幾何公差ビジュアル図鑑</title>
-<meta name="description" content="データムがないと部品はどう動いてしまうのか、第1・第2・第3データムで6つの自由度がどう固定されるのかを3Dアニメーションで解説。測定のばらつきや公差域の向きとの関係もわかります。">
+<meta name="description" content="データムがないと部品はどう動いてしまうのか、第1・第2・第3データムで6つの自由度がどう固定されるのか、データムの順番を入れ替えると何が変わるのかを3Dアニメーションで解説。測定のばらつきや公差域の向きとの関係もわかります。">
 <link rel="canonical" href="https://ion000.github.io/kikakousa/datum/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="なぜデータムが必要なのか｜幾何公差ビジュアル図鑑">
-<meta property="og:description" content="データムがないと部品はどう動いてしまうのか、第1・第2・第3データムで6つの自由度がどう固定されるのかを3Dアニメーションで解説。測定のばらつきや公差域の向きとの関係もわかります。">
+<meta property="og:description" content="データムがないと部品はどう動いてしまうのか、第1・第2・第3データムで6つの自由度がどう固定されるのか、データムの順番を入れ替えると何が変わるのかを3Dアニメーションで解説。測定のばらつきや公差域の向きとの関係もわかります。">
 <meta property="og:url" content="https://ion000.github.io/kikakousa/datum/">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary">
@@ -22,7 +22,7 @@
 <header class="band"><div class="in">
 <h1>なぜデータムが必要なのか</h1>
 <p>データムは、測るときと加工するときの「基準」です。基準がないと部品はどう動いてしまい、データムを決めるとどう固定されるのかを、動きで見ていきます。</p>
-<nav class="toc" aria-label="このページの目次"><span class="tl">このページの内容</span><div class="scroll"><a href="#dof6">6つの自由度</a><a href="#rock">測定のばらつき</a><a href="#zone">公差域の向き</a><a href="#axis">軸・穴のデータム</a></div></nav>
+<nav class="toc" aria-label="このページの目次"><span class="tl">このページの内容</span><div class="scroll"><a href="#dof6">6つの自由度</a><a href="#order">データムの順番</a><a href="#rock">測定のばらつき</a><a href="#zone">公差域の向き</a><a href="#axis">軸・穴のデータム</a></div></nav>
 </div></header>
 <main>
 <section class="band" id="dof6"><div class="in">
@@ -45,12 +45,47 @@
 </div>
 </div>
 <div class="mlist2">
-<div><b>記入枠の順番＝当てる順番</b>記入枠のデータム欄は左から第1・第2・第3です。「⌖ φ0.1 A B C」なら、A に3点、B に2点、C に1点の順で当てた状態を基準に測ります。順番を変えると、部品の置かれ方が変わり、測った結果も変わります。</div>
+<div><b>記入枠の順番＝当てる順番</b>記入枠のデータム欄は左から第1・第2・第3です。「⌖ φ0.1 A B C」なら、A に3点、B に2点、C に1点の順で当てた状態を基準に測ります。順番を変えると、部品の置かれ方が変わり、測った結果も変わります。<a href="#order">順番を入れ替えて試す →</a></div>
 <div><b>第1データムは、いちばん大きく安定した面</b>取付け面など、組み付けたときに相手と最初に接する面を選ぶのが基本です。3点が広く離れているほど、置き方が安定します。</div>
 </div>
 </div></section>
 
-<section class="band alt" id="rock"><div class="in dgrid">
+<section class="band alt" id="order"><div class="in">
+<h2>データムの順番で、結果が変わる</h2>
+<p style="max-width:46em;margin-top:0">記入枠のデータムは、左から第1・第2・第3の順に読みます。この順番は「優先度」です。第1データムには面全体でぴったり当て、第2・第3はその姿勢のまま押し当てるので、線や点でしか当たりません。実際の部品の面はわずかに傾いているため、順番を入れ替えると部品の置かれ方が変わり、同じ部品でも測った結果が変わります。</p>
+<div class="dgrid">
+<div class="sheet"><svg id="osv" class="d2" viewBox="50 0 450 310" role="img" aria-label="データムの順番を入れ替えたときの部品の置かれ方と穴の位置の違い"></svg>
+<div class="legend"><span><i style="background:var(--zt);border:1.5px dashed var(--zone)"></i>位置度の公差域</span><span><i style="background:var(--zone);height:4px"></i>面全体で当たっている所</span><span><i style="background:var(--zone);height:10px;width:10px;border-radius:50%"></i>点で当たっている所</span><span><i style="background:var(--feat);height:10px;width:10px;border-radius:50%"></i>穴の中心</span></div></div>
+<div>
+<div class="seg" id="omode" role="group" aria-label="データムの順番"><button type="button" data-m="0">A → B の順</button><button type="button" data-m="1">B → A の順</button></div>
+<p id="otx" class="dtx" aria-live="polite"></p>
+<label for="otilt" style="display:block;font-weight:500;margin-top:12px">B 面の直角からのずれ（高さ 40 mm あたり） <output id="otv" style="float:right;font-weight:700"></output></label>
+<input type="range" id="otilt" min="0" max="0.1" step="0.005" value="0.05">
+<div class="ver" id="over" aria-live="polite"></div>
+<p style="font-size:14px;color:var(--mute)">部品は幅 60 mm、高さ 40 mm、穴の位置は B から 40 mm・A から 25 mm（TED）です。傾きとずれは、見やすいように大きく誇張しています。</p>
+</div>
+</div>
+
+<h3 class="dh">順番を入れ替えると変わること</h3>
+<div class="mlist2" style="margin-top:0">
+<div><b>部品の置かれ方</b>第1データムの面は全体でぴったり当たり、部品の傾きを決めます。第2データムは、その傾きのまま押し当てるので、面が少しでも傾いていれば端の1か所でしか当たりません。どの面を「ぴったり当てる面」にするかが、順番で決まります。</div>
+<div><b>公差域の向きと位置</b>公差域は、第1データムに対して直角や平行に立ち、第2・第3データムから TED の距離で位置が決まります。基準の向きが変われば、公差域も一緒に向きを変えます。</div>
+<div><b>測った値と合否</b>同じ部品を測っても、順番しだいで合格にも不合格にもなります。図面・加工・検査で順番がそろっていないと、「加工では合格、検査では不合格」といった食い違いが起きます。</div>
+<div><b>加工と検査の段取り</b>加工でも検査でも、第1データムを先に治具や定盤に当て、次に第2、第3と当てるのが基本です。記入枠の順番は、そのまま段取りの順番を表します。</div>
+</div>
+
+<h3 class="dh">順番の決め方</h3>
+<div class="mlist2" style="margin-top:0">
+<div><b>第1データム：姿勢を決める面</b>組み付けたとき、相手部品と最初に、いちばん広く接する面を選びます。取付け面やフランジ面など、部品の傾きを決める面です。</div>
+<div><b>第2データム：位置を決める面や穴</b>次に相手に当たって位置を決める所です。突き当ての側面や、位置決めピンが入る穴などを選びます。</div>
+<div><b>第3データム：最後の向きを止める所</b>残った移動や回転を止める所です。もう1つの端面や、回り止めの長穴・キー溝などを選びます。</div>
+<div><b>迷ったら「組み付ける順番」で考える</b>部品を相手に組み付けるとき、どの順番で当たるかを思い浮かべます。その順番どおりに第1・第2・第3を並べると、使われ方に合った基準になります。</div>
+<div><b>第2・第3データムにも公差を付ける</b>B 面に「A に対する直角度」を指示しておくと、B の傾きが小さく抑えられ、順番による差も小さくなります。データムにする面そのものの精度も大切です。</div>
+<div><b>「A-B」と「A B」は別もの</b>「A-B」（共通データム）は、2つの形体を同じ重みで合わせて1つの基準にするもので、順番はありません。「A B」は A が優先、B はその次です。</div>
+</div>
+</div></section>
+
+<section class="band" id="rock"><div class="in dgrid">
 <div>
 <h2>基準がないと、測るたびに値が変わる</h2>
 <p style="margin-top:0">実際の部品の面は、わずかに反ったり凸凹したりしています。どこを基準にするか決めておかないと、置き方しだいで部品が傾き、同じ部品でも測るたびに値が変わります。</p>
@@ -62,7 +97,7 @@
 <div class="sheet"><svg id="rsv" class="d2" viewBox="0 0 520 300" role="img" aria-label="反った部品が定盤の上で揺れる様子"></svg></div>
 </div></section>
 
-<section class="band" id="zone"><div class="in dgrid">
+<section class="band alt" id="zone"><div class="in dgrid">
 <div>
 <h2>データムで公差域の向きが決まる</h2>
 <p style="margin-top:0">同じ「0.1」でも、データムがあるかどうかで意味が変わります。上面が少し傾いた部品で、平面度（データムなし）と平行度（データム A あり）を比べてみてください。</p>
@@ -76,7 +111,7 @@
 <div class="legend"><span><i style="background:var(--zt);border:1.5px dashed var(--zone)"></i>公差域</span><span><i style="background:var(--feat);height:4px"></i>実際の上面</span><span><i style="background:#ffc400;opacity:.6;height:7px"></i>はみ出した部分</span></div></div>
 </div></section>
 
-<section class="band alt" id="axis"><div class="in">
+<section class="band" id="axis"><div class="in">
 <h2>軸や穴をデータムにする</h2>
 <p style="max-width:46em;margin-top:0">データムは平らな面だけではありません。軸の外周や穴をデータムにすると、その中心にある「軸線」が基準になります。軸線のデータムは、1つで4つの自由度を止められます。</p>
 <div class="seg" id="ascn" role="group" aria-label="例の切り替え" style="margin-bottom:14px"><button type="button" data-c="shaft">軸（シャフト）</button><button type="button" data-c="plate">穴（板）</button></div>
@@ -113,11 +148,12 @@
 </div>
 </div></section>
 
-<section class="band"><div class="in">
+<section class="band alt"><div class="in">
 <h2>まとめ</h2>
 <div class="mlist2">
 <div><b>データムは「どこから測るか」の約束</b>部品の位置と向きを1つに決め、設計・加工・検査の全員が同じ基準で測れるようにします。</div>
 <div><b>3点・2点・1点で6つの自由度を止める</b>第1データムで3つ、第2で2つ、第3で1つの自由度が止まり、合計6つすべてが決まります。</div>
+<div><b>順番は優先度</b>第1データムは面全体で当て、第2・第3はその姿勢のまま当てます。順番を入れ替えると部品の置かれ方が変わり、測った値や合否まで変わります。組み付ける順番に合わせて決めます。</div>
 <div><b>軸や穴は「軸線」がデータムになる</b>ぴったり合う円筒（穴は最大内接、軸は最小外接）の中心が基準です。軸線のデータムは1つで4つの自由度を止めます。</div>
 <div><b>向きや位置を規制するならデータムが必要</b>平行度・直角度・位置度などは、データムがないと「何に対して」が決まりません。形だけを見る平面度や真円度には不要です。</div>
 </div>

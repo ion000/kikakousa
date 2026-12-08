@@ -1,5 +1,5 @@
 /* 幾何公差ビジュアル図鑑  © 2026 Kazuki Suzawa. All rights reserved. */
-/* なぜデータムが必要か: 6自由度の3Dアニメーション、置き方でばらつく測定、公差域の向き */
+/* なぜデータムが必要か: 6自由度の3Dアニメーション、置き方でばらつく測定、公差域の向き、データムの順番 */
 {
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const lerp=(a,b,t)=>a+(b-a)*t;
@@ -186,11 +186,37 @@ s+=sh2(320)+`<path class="ld" style="stroke-width:.8" d="M360,90V150"/>`+hd(360,
 s+=lb(105,60,'寸法線の延長上','','middle')+lb(395,60,'寸法線から離す','','middle');
 $('#csv').innerHTML=s}
 
+/* ---------- 7. データムの順番 ---------- */
+const svO=$('#osv'),osl=$('#otilt');let mo=0,oa=0;
+const OE=64,OK=4,OX=120,OY=250,HX=40,HY=25;
+const oPos=(d,m)=>{if(!m)return 0;const a=Math.atan(d/40);return 2*Math.hypot(HX*Math.cos(a)-HY*Math.sin(a)-HX,HX*Math.sin(a)+HY*Math.cos(a)-HY)};
+const drawO=()=>{const d=+osl.value,th=Math.atan(Math.atan(d/40)*OE),tg=mo?th:0;oa=lerp(oa,tg,.12);if(Math.abs(oa-tg)<1e-5)oa=tg;
+const c=Math.cos(oa),sn=Math.sin(oa),M=p=>[OX+(p[0]*c-p[1]*sn)*OK,OY-(p[0]*sn+p[1]*c)*OK];
+const part=[[0,0],[60,0],[60,40],[40*Math.tan(th),40]].map(M),hc=M([HX,HY]),ZX=OX+HX*OK,ZY=OY-HY*OK,set=Math.abs(oa-tg)<.01;
+let s=`<rect x="${OX-18}" y="${OY}" width="340" height="18" fill="var(--soft)" stroke="var(--ink)" stroke-width="1.4"/><rect x="${OX-18}" y="60" width="18" height="${OY-60}" fill="var(--soft)" stroke="var(--ink)" stroke-width="1.4"/>`;
+s+=`<path d="${P(part)}Z" class="ol"/>`;
+s+=`<circle cx="${f(hc[0])}" cy="${f(hc[1])}" r="${6*OK}" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/>`;
+const ax=[[HX-9,HY],[HX+9,HY]].map(M),ay=[[HX,HY-9],[HX,HY+9]].map(M);s+=`<path class="c" d="${P(ax)}${P(ay)}"/>`;
+s+=dH(OX,ZX,ZY,'40',1)+dV(ZX,ZY,OY,'25',1);
+s+=`<circle class="z" cx="${f(ZX)}" cy="${f(ZY)}" r="${f(.05*OE*OK)}"/><circle cx="${f(hc[0])}" cy="${f(hc[1])}" r="4.5" fill="var(--feat)" stroke="#fff" stroke-width="1.2"/>`;
+/* 当たり方 */
+const q=`stroke="var(--zone)" stroke-width="5" stroke-linecap="round" opacity="${set?1:.35}"`;
+s+=mo?`<path d="M${OX},${OY}V${OY-160}" ${q}/>`:`<path d="M${OX},${OY}H${OX+240}" ${q}/>`;
+s+=`<circle cx="${OX}" cy="${OY}" r="6" fill="var(--zone)" stroke="#fff" stroke-width="1.6" opacity="${set?1:.35}"/>`;
+/* データムの名前 */
+const bx=(x,y,L)=>`<rect class="db" x="${x-14}" y="${y-14}" width="28" height="28"/><text x="${x}" y="${y+6}" text-anchor="middle" class="tb">${L}</text>`;
+s+=bx(OX+352,OY+9,'A')+lb(OX+352,OY+48,mo?'第2':'第1',mo?'':'tz','middle')+bx(OX-9,36,'B')+lb(OX-30,42,mo?'第1':'第2',mo?'tz':'','end');
+s+=fcf(300,24,'pos','φ0.1',mo?['B','A']:['A','B']);
+svO.innerHTML=s;
+const v=oPos(d,mo),ok=v<=.1+1e-9,e=$('#over');e.className='ver '+(ok?'ok':'ng');e.innerHTML=`位置度の測定値 φ${v.toFixed(3)} mm（公差 φ0.1）：${ok?'合格':'不合格'}<span>${mo?'B 面に合わせて部品が傾くので、穴の中心が公差域の中心からずれます':'A 面にぴったり置いた姿勢で測るので、穴は狙いどおりの位置です'}</span>`};
+const setO=m=>{mo=m;document.querySelectorAll('#omode button').forEach((b,i)=>b.setAttribute('aria-pressed',i==m));$('#otx').textContent=m?'第1データム B（側面）を直角定規にぴったり当ててから、A（定盤）に下ろします。今度は B の傾きに合わせて部品が回り、A は左下の角の1か所でしか当たりません。部品は同じなのに、穴の位置がずれて測られます。':'第1データム A（底面）を定盤にぴったり置いてから、第2データム B（直角定規）に押し当てます。B の面は少し傾いているので、当たるのは左下の角の1か所だけです。この姿勢で穴の位置を測ります。'};
+$('#omode').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setO(+b.dataset.m)});
+osl.addEventListener('input',()=>{$('#otv').textContent=(+osl.value).toFixed(3)+' mm'});
 
 /* ---------- loop ---------- */
 let last=performance.now();
 const loop=now=>{const dt2=Math.min(.05,(now-last)/1000);last=now;if(!rm)tm+=dt2;const T2=STEPS[step],kk=Math.min(1,dt2*3);
 for(let i=0;i<3;i++){st.off[i]=lerp(st.off[i],T2.off[i],kk);st.pl[i]=lerp(st.pl[i],step>i?1:0,kk*1.4)}for(let i=0;i<6;i++)st.amp[i]=lerp(st.amp[i],T2.amp[i],kk);
-w2=lerp(w2,m2,kk);stepA(kk);draw1();draw2();draw3();drawA();drawB();requestAnimationFrame(loop)};
-panel1();set2(0);set3(0);sl.dispatchEvent(new Event('input'));requestAnimationFrame(loop);
+w2=lerp(w2,m2,kk);stepA(kk);draw1();draw2();draw3();drawA();drawB();drawO();requestAnimationFrame(loop)};
+panel1();set2(0);set3(0);setO(0);sl.dispatchEvent(new Event('input'));osl.dispatchEvent(new Event('input'));requestAnimationFrame(loop);
 }
