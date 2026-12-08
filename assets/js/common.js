@@ -24,3 +24,5 @@ const cx3=(x0,x1,r,h)=>{const F=[],N=40,c0=[],c1=[];for(let i=0;i<N;i++){const a
 const rect=(w,h)=>[[0,0],[w,0],[w,h],[0,h]];
 const fixM=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue.includes('Ⓜ')&&!n.parentNode.closest('svg')?1:2}),ns=[];while(w.nextNode())ns.push(w.currentNode);for(const n of ns){const fr=document.createDocumentFragment();n.nodeValue.split('Ⓜ').forEach((t,i)=>{if(i){const sp=document.createElement('span');sp.className='mm';sp.setAttribute('aria-label','最大実体');sp.textContent='M';fr.append(sp)}if(t)fr.append(t)});n.replaceWith(fr)}};
 const mo2=new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType==3){if(n.parentNode)fixM(n.parentNode)}else if(n.nodeType==1)fixM(n)}});mo2.observe(document.body,{childList:true,subtree:true,characterData:false});fixM(document.body);
+/* 3Dの図の上でホイールボタンを押したときは、ブラウザの自動スクロールを止める（ホイールボタンのドラッグでモデルを動かすため） */
+document.addEventListener('mousedown',e=>{if(e.button==1&&e.target.closest('.fig'))e.preventDefault()});

@@ -331,3 +331,24 @@ $('#cofo').textContent=mm2(o);$('#ctlo').textContent=t.toFixed(3)+' mm';$('#cwvo
 $('#cpre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.p.split(',');of.value=v[0];tl.value=v[1];wv.value=v[2];cdraw()});
 cdraw();
 }
+
+/* ---------- 最大実体公差方式の図面の例 ---------- */
+{
+const tl=(x,y,b,u,l)=>lb(x,y,b)+`<text x="${f(x+b.length*8.6+2)}" y="${f(y-7)}" style="font-size:11px">${u}</text><text x="${f(x+b.length*8.6+2)}" y="${f(y+5)}" style="font-size:11px">${l}</text>`;
+/* ボルトの通し穴 */
+{const X=60,Y=80,W=270,H=180,HX=[130,270],HY=[130,200],R=11;
+let s=ol(`M${X},${Y}H${X+W}V${Y+H}H${X}Z`);
+for(const x of HX)for(const y of HY)s+=`<circle cx="${x}" cy="${y}" r="${R}" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.8"/>`+cl(`M${x-R-10},${y}H${x+R+10}M${x},${y-R-10}V${y+R+10}`);
+s+=ex2(X,Y-4,X,54)+ex2(HX[0],HY[0]-R-4,HX[0],54)+ex2(HX[1],HY[0]-R-4,HX[1],54)+dH(X,HX[0],60,'30',1)+dH(HX[0],HX[1],60,'60',1);
+s+=ex2(HX[1]+R+4,HY[0],386,HY[0])+ex2(HX[1]+R+4,HY[1],386,HY[1])+ex2(X+W+4,Y+H,386,Y+H)+dV(380,HY[0],HY[1],'30',1)+dV(380,HY[1],Y+H,'25',1);
+s+=dat(200,Y+H,0,'B')+dat(X,(HY[0]+HY[1])/2,90,'C');
+s+=tl(256,20,'4×φ10','+0.1','0')+fcf(256,28,'pos','φ0.1Ⓜ',['A','B','C'])+lead([346,52],[HX[1]+R*.72,HY[0]-R*.7]);
+$('#mdw1').innerHTML=s}
+/* ピンの真直度 */
+{const X=50,X1=390,YT=110,YB=170,DX=220;
+let s=ol(`M${X},${YT}H${X1}V${YB}H${X}Z`)+cl(`M${X-14},${(YT+YB)/2}H${X1+14}`);
+s+=`<path class="ld" style="stroke-width:.8" d="M${DX},${YT}V${YB}"/>`+hd(DX,YB,Math.PI/2)+tl(DX+8,YT+20,'φ10','0','−0.1');
+s+=fcf(DX-50,40,'straight','φ0.05Ⓜ',[])+lead([DX,64],[DX,YT]);
+s+=lb((X+X1)/2,YB+60,'記入枠を寸法線につなぐ → 軸線が対象','ta','middle');
+$('#mdw2').innerHTML=s}
+}
