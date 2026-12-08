@@ -1,0 +1,33 @@
+# CLAUDE.md
+
+幾何公差ビジュアル図鑑（JIS B 0021 / ISO 1101）の静的サイト。GitHub Pages で公開している。著作権表示は「Kazuki Suzawa」（All rights reserved）。
+
+## 構成
+
+- `index.html` トップ（14種類の公差の図と操作、図面例、記入枠、データム、寸法公差との違い、Ⓜ、一覧表）
+- `parts/index.html` 部品で見る図面の指示例（7部品）
+- `datum/index.html` なぜデータムが必要なのか（6自由度、測定のばらつき、公差域の向き、軸・穴のデータム）
+- `assets/js/common.js` 共通の部品（SVG生成 `S`/`sv`、記入枠 `fcf`、データム `dat`、TED `ted`、矢印・寸法、3D形状 `pr`/`cx3`、Ⓜ表示 `fixM`）
+- `assets/js/lab.js` / `parts.js` / `datum.js` 各ページのJS（`datum.js` は `{ }` ブロックで囲んでいる）
+- `assets/css/style.css` 全ページ共通のスタイル
+
+## 決まりごと
+
+- ビルドなし、ライブラリなし。classic script で `common.js` を先に読み込み、トップレベルの const を各ページで共有する。
+- パスはすべて相対パス（GitHub Pages のサブパスで動かすため）。ページを足したら `sitemap.xml` と各ページの `nav.gnav` を更新する。
+- 3D は自前の SVG 描画（正投影、画家のアルゴリズム、裏面カリング）。半透明の公差域は不透明な色のタイルを `<g opacity=".15">` にまとめて最後に描く（タイルごとの透明度は色ムラの原因）。
+- Ⓜ は絵文字を使わない（iPhone で崩れる）。SVG は丸＋M、HTML は `fixM()` で `<span class="mm">M</span>` に置き換える。
+- 図の表記は JIS B 0021 / B 0023 に合わせる。データム三角形が寸法線の延長上なら軸線、外形線上なら面。
+- 文字と線が重ならないように配置する。番号の丸や記入枠は引き出し線を避ける。
+- UI の文言はやさしい日本語で書く。
+
+## 確認
+
+- `node --check assets/js/*.js` で構文チェック。
+- `python3 -m http.server` で開き、Playwright で PC（幅1200）とスマホ（幅390）のスクリーンショットを撮って確認する。
+- 文字と線の重なりは `getPointAtLength` で線をたどり、`<text>` の範囲に入る点を検出する。
+
+## Git
+
+- プッシュはユーザーが頼んだときだけ。
+- コミットの名前は `Kazuki` / `ion000@users.noreply.github.com`。
