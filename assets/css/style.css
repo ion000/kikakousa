@@ -153,3 +153,37 @@ a.more{font-weight:700;color:var(--feat)}
 #zmode button[aria-pressed=true],#rmode button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 #zmode button+button,#rmode button+button{border-left:1.5px solid var(--ink)}
 @media(max-width:800px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+
+.gnav{background:color-mix(in srgb,var(--band) 72%,#000);color:#fff;padding-inline:max(5vw,16px)}
+.gnav .in{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;min-height:56px}
+.gbrand{color:#fff;text-decoration:none;font-weight:900;font-size:16px;white-space:nowrap}
+.gtabs{display:flex;gap:4px;flex:1;min-width:0}
+.gtabs a{flex:none;color:#fff;opacity:.85;text-decoration:none;font-size:14px;font-weight:700;padding:16px 12px 13px;border-bottom:3px solid transparent;white-space:nowrap}
+.gtabs a:hover{opacity:1;border-bottom-color:rgba(255,255,255,.5)}
+.gtabs a[aria-current=page]{opacity:1;border-bottom-color:#fff}
+header.band{padding-top:clamp(24px,3.5vw,48px)}
+.toc{margin-top:18px}.toc .tl{display:block;font-size:13px;opacity:.85;margin-bottom:6px}
+.toc .scroll{display:flex;gap:6px}
+.toc a{flex:none;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.45);border-radius:99px;padding:7px 14px;font-size:14px;white-space:nowrap}
+.toc a::after{content:"↓";margin-left:6px;opacity:.7}
+.toc a:hover,.toc a:focus-visible{background:rgba(255,255,255,.16)}
+@media(max-width:600px){.gnav .in{gap:0;padding-top:10px}.gtabs{flex-basis:100%;overflow-x:auto}.gtabs a{padding:10px 10px 9px}}
+nav.gnav a{border:0;border-radius:0;background:none}
+nav.gnav a.gbrand{padding:0}
+nav.gnav .gtabs a{padding:16px 12px 13px;border-bottom:3px solid transparent}
+nav.gnav .gtabs a[aria-current=page]{border-bottom-color:#fff}
+@media(max-width:600px){nav.gnav .gtabs a{padding:10px 10px 9px}}
+
+.dsteps button{transition:background .2s}
+.dsteps button b{flex:1}
+.dsteps button.on{background:color-mix(in srgb,var(--feat) 12%,var(--bg));border-color:var(--feat);border-left:6px solid var(--feat)}
+.dsteps button[aria-pressed=true]{border-left:6px solid var(--feat)}
+.dsteps button[data-s="0"][aria-pressed=true]{border-left-width:1.5px}
+.dsteps .st{font-style:normal;font-size:12px;font-weight:700;color:var(--feat);white-space:nowrap}
+.dsteps button[aria-pressed=true] .st{color:#8fb1ff}
+.dchain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;font-size:14px}
+.dchain .lbl{width:100%;font-size:13px;color:var(--mute)}
+.cl2{padding:4px 10px;border-radius:99px;border:1px dashed var(--rule);color:var(--mute);font-weight:700;white-space:nowrap}
+.cl2.on{background:var(--feat);border:1px solid var(--feat);color:#fff}
+.cl2.none{border-style:solid}
+.ar2{color:var(--mute)}

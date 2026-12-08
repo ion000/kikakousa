@@ -18,11 +18,11 @@
 <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
+<nav class="gnav" aria-label="サイト内のページ"><div class="in"><a class="gbrand" href="../index.html">幾何公差ビジュアル図鑑</a><div class="gtabs scroll"><a href="../index.html">図鑑トップ</a><a href="../datum/index.html" aria-current="page">なぜデータム？</a><a href="../parts/index.html">部品で見る図面例</a></div></div></nav>
 <header class="band"><div class="in">
-<p class="brand"><a href="../index.html">幾何公差ビジュアル図鑑</a></p>
 <h1>なぜデータムが必要なのか</h1>
 <p>データムは、測るときと加工するときの「基準」です。基準がないと部品はどう動いてしまい、データムを決めるとどう固定されるのかを、動きで見ていきます。</p>
-<nav class="scroll" aria-label="ページの切り替え"><a href="../index.html" class="pg">← 図鑑のトップへ</a><a href="../index.html#lab">14種類を試す</a><a href="../parts/index.html">部品で見る図面例</a><a href="#dof6">6つの自由度</a><a href="#rock">測定のばらつき</a><a href="#zone">公差域の向き</a></nav>
+<nav class="toc" aria-label="このページの目次"><span class="tl">このページの内容</span><div class="scroll"><a href="#dof6">6つの自由度</a><a href="#rock">測定のばらつき</a><a href="#zone">公差域の向き</a><a href="#axis">軸・穴のデータム</a></div></nav>
 </div></header>
 <main>
 <section class="band" id="dof6"><div class="in">
@@ -38,6 +38,7 @@
 <button type="button" data-s="2"><b>＋ 第2データム B</b><span>2点で当てる</span></button>
 <button type="button" data-s="3"><b>＋ 第3データム C</b><span>1点で当てる</span></button>
 </div>
+<div class="dchain" id="dchain"></div>
 <button type="button" class="dplay" id="dplay">順番に再生</button>
 <div class="dofc"><span class="dfn"><b id="dofn">6</b><small>残りの自由度</small></span><div id="dof" class="dof"></div></div>
 <p id="dtx" class="dtx" aria-live="polite"></p>
@@ -75,11 +76,49 @@
 <div class="legend"><span><i style="background:var(--zt);border:1.5px dashed var(--zone)"></i>公差域</span><span><i style="background:var(--feat);height:4px"></i>実際の上面</span><span><i style="background:#ffc400;opacity:.6;height:7px"></i>はみ出した部分</span></div></div>
 </div></section>
 
-<section class="band alt"><div class="in">
+<section class="band alt" id="axis"><div class="in">
+<h2>軸や穴をデータムにする</h2>
+<p style="max-width:46em;margin-top:0">データムは平らな面だけではありません。軸の外周や穴をデータムにすると、その中心にある「軸線」が基準になります。軸線のデータムは、1つで4つの自由度を止められます。</p>
+<div class="seg" id="ascn" role="group" aria-label="例の切り替え" style="margin-bottom:14px"><button type="button" data-c="shaft">軸（シャフト）</button><button type="button" data-c="plate">穴（板）</button></div>
+<div class="dgrid">
+<div class="sheet"><div class="fig" id="afig"><svg id="asv" role="img" aria-label="軸や穴のデータムで部品が固定されていく3Dアニメーション"></svg></div>
+<div class="legend"><span><i style="background:var(--feat);height:4px"></i>移動できる方向</span><span><i style="background:var(--zone);height:4px"></i>回転できる向き</span><span><i style="background:color-mix(in srgb,var(--feat) 20%,transparent);border:1px solid var(--feat)"></i>データムの相手（治具）</span><span>ドラッグで回転</span></div></div>
+<div>
+<div class="dsteps" id="asteps" role="group" aria-label="データムの段階"></div>
+<div class="dchain" id="achain"></div>
+<button type="button" class="dplay" id="aplay">順番に再生</button>
+<div class="dofc"><span class="dfn"><b id="adofn">6</b><small>残りの自由度</small></span><div id="adof" class="dof"></div></div>
+<p id="atx" class="dtx" aria-live="polite"></p>
+</div>
+</div>
+
+<div class="dgrid" style="margin-top:40px">
+<div>
+<h3 class="dh" style="margin-top:0">軸線は「ぴったり合う円筒」の中心で決まる</h3>
+<p style="margin-top:0">実際の穴や軸は、少しいびつな形をしています。そこで、相手となる円筒をぴったり合わせて、その円筒の中心を軸線にします。</p>
+<div class="seg" id="bmode" role="group" aria-label="穴と軸の切り替え"><button type="button" data-m="0">穴のとき</button><button type="button" data-m="1">軸のとき</button></div>
+<p id="btx" class="dtx" aria-live="polite"></p>
+<p style="font-size:14px;color:var(--mute)">いびつさは、見やすいように大きく誇張しています。</p>
+</div>
+<div class="sheet"><svg id="bsv" class="d2" viewBox="0 0 520 300" role="img" aria-label="いびつな穴や軸に円筒を合わせて軸線を決める様子"></svg><div class="legend" id="blg"></div></div>
+</div>
+
+<div class="dgrid" style="margin-top:40px">
+<div>
+<h3 class="dh" style="margin-top:0">図面では、三角記号の位置で区別する</h3>
+<p style="margin-top:0">データムの三角記号を寸法線の延長上に置くと、その形体の中心（軸線や中心平面）がデータムになります。寸法線からはっきり離して外形線に付けると、表面そのものがデータムになります。</p>
+<p>軸線をデータムにしたいのに外形線へ付けてしまうと、「外周のある1本の線」が基準になってしまうので注意が必要です。</p>
+</div>
+<div class="sheet"><svg class="d2" viewBox="0 0 520 260" role="img" aria-label="軸線のデータムと表面のデータムの記入方法の違い" id="csv"></svg></div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
 <h2>まとめ</h2>
 <div class="mlist2">
 <div><b>データムは「どこから測るか」の約束</b>部品の位置と向きを1つに決め、設計・加工・検査の全員が同じ基準で測れるようにします。</div>
 <div><b>3点・2点・1点で6つの自由度を止める</b>第1データムで3つ、第2で2つ、第3で1つの自由度が止まり、合計6つすべてが決まります。</div>
+<div><b>軸や穴は「軸線」がデータムになる</b>ぴったり合う円筒（穴は最大内接、軸は最小外接）の中心が基準です。軸線のデータムは1つで4つの自由度を止めます。</div>
 <div><b>向きや位置を規制するならデータムが必要</b>平行度・直角度・位置度などは、データムがないと「何に対して」が決まりません。形だけを見る平面度や真円度には不要です。</div>
 </div>
 <p style="margin-top:20px"><a href="../index.html#frame">公差記入枠の読み方を見る →</a>　<a href="../parts/index.html">部品で見る図面例へ →</a></p>
