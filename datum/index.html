@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>なぜデータムが必要なのか｜幾何公差ビジュアル図鑑</title>
+<meta name="description" content="データムがないと部品はどう動いてしまうのか、第1・第2・第3データムで6つの自由度がどう固定されるのかを3Dアニメーションで解説。測定のばらつきや公差域の向きとの関係もわかります。">
+<link rel="canonical" href="https://ion000.github.io/kikakousa/datum/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="なぜデータムが必要なのか｜幾何公差ビジュアル図鑑">
+<meta property="og:description" content="データムがないと部品はどう動いてしまうのか、第1・第2・第3データムで6つの自由度がどう固定されるのかを3Dアニメーションで解説。測定のばらつきや公差域の向きとの関係もわかります。">
+<meta property="og:url" content="https://ion000.github.io/kikakousa/datum/">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="band"><div class="in">
+<p class="brand"><a href="../index.html">幾何公差ビジュアル図鑑</a></p>
+<h1>なぜデータムが必要なのか</h1>
+<p>データムは、測るときと加工するときの「基準」です。基準がないと部品はどう動いてしまい、データムを決めるとどう固定されるのかを、動きで見ていきます。</p>
+<nav class="scroll" aria-label="ページの切り替え"><a href="../index.html" class="pg">← 図鑑のトップへ</a><a href="../index.html#lab">14種類を試す</a><a href="../parts/index.html">部品で見る図面例</a><a href="#dof6">6つの自由度</a><a href="#rock">測定のばらつき</a><a href="#zone">公差域の向き</a></nav>
+</div></header>
+<main>
+<section class="band" id="dof6"><div class="in">
+<h2>部品は6つの方向に動ける</h2>
+<p style="max-width:46em;margin-top:0">空間に置いた部品は、3方向の移動と3方向の回転、合わせて6つの「自由度」を持っています。データムを1つずつ足して、動きが止まっていく様子を見てください。</p>
+<div class="dgrid">
+<div class="sheet"><div class="fig" id="dfig"><svg id="dsv" role="img" aria-label="データムで部品が固定されていく3Dアニメーション"></svg></div>
+<div class="legend"><span><i style="background:var(--feat);height:4px"></i>移動できる方向</span><span><i style="background:var(--zone);height:4px"></i>回転できる向き</span><span><i style="background:var(--zone);height:10px;width:10px;border-radius:50%"></i>データムに当たる点</span><span>ドラッグで回転</span></div></div>
+<div>
+<div class="dsteps" id="dsteps" role="group" aria-label="データムの段階">
+<button type="button" data-s="0"><b>データムなし</b><span>自由度 6</span></button>
+<button type="button" data-s="1"><b>＋ 第1データム A</b><span>3点で当てる</span></button>
+<button type="button" data-s="2"><b>＋ 第2データム B</b><span>2点で当てる</span></button>
+<button type="button" data-s="3"><b>＋ 第3データム C</b><span>1点で当てる</span></button>
+</div>
+<button type="button" class="dplay" id="dplay">順番に再生</button>
+<div class="dofc"><span class="dfn"><b id="dofn">6</b><small>残りの自由度</small></span><div id="dof" class="dof"></div></div>
+<p id="dtx" class="dtx" aria-live="polite"></p>
+</div>
+</div>
+<div class="mlist2">
+<div><b>記入枠の順番＝当てる順番</b>記入枠のデータム欄は左から第1・第2・第3です。「⌖ φ0.1 A B C」なら、A に3点、B に2点、C に1点の順で当てた状態を基準に測ります。順番を変えると、部品の置かれ方が変わり、測った結果も変わります。</div>
+<div><b>第1データムは、いちばん大きく安定した面</b>取付け面など、組み付けたときに相手と最初に接する面を選ぶのが基本です。3点が広く離れているほど、置き方が安定します。</div>
+</div>
+</div></section>
+
+<section class="band alt" id="rock"><div class="in dgrid">
+<div>
+<h2>基準がないと、測るたびに値が変わる</h2>
+<p style="margin-top:0">実際の部品の面は、わずかに反ったり凸凹したりしています。どこを基準にするか決めておかないと、置き方しだいで部品が傾き、同じ部品でも測るたびに値が変わります。</p>
+<div class="seg" id="rmode" role="group" aria-label="置き方"><button type="button" data-m="0">定盤に置くだけ</button><button type="button" data-m="1">3点で支える</button></div>
+<p id="rtx" class="dtx" aria-live="polite"></p>
+<div class="rread"><small>ゲージの読み</small><b id="rread">0.000 mm</b></div>
+<p style="font-size:14px;color:var(--mute)">反りと揺れは、見やすいように大きく誇張しています。</p>
+</div>
+<div class="sheet"><svg id="rsv" class="d2" viewBox="0 0 520 300" role="img" aria-label="反った部品が定盤の上で揺れる様子"></svg></div>
+</div></section>
+
+<section class="band" id="zone"><div class="in dgrid">
+<div>
+<h2>データムで公差域の向きが決まる</h2>
+<p style="margin-top:0">同じ「0.1」でも、データムがあるかどうかで意味が変わります。上面が少し傾いた部品で、平面度（データムなし）と平行度（データム A あり）を比べてみてください。</p>
+<div class="seg" id="zmode" role="group" aria-label="指示の種類"><button type="button" data-m="0">平面度（データムなし）</button><button type="button" data-m="1">平行度（データム A）</button></div>
+<p id="ztx" class="dtx" aria-live="polite"></p>
+<label for="ztilt" style="display:block;font-weight:500;margin-top:12px">上面の傾き（両端の高さの差） <output id="ztv" style="float:right;font-weight:700"></output></label>
+<input type="range" id="ztilt" min="0" max="0.1" step="0.005" value="0.06">
+<div class="ver" id="zver" aria-live="polite"></div>
+</div>
+<div class="sheet"><svg id="zsv" class="d2" viewBox="0 0 520 320" role="img" aria-label="平面度と平行度の公差域の向きの違い"></svg>
+<div class="legend"><span><i style="background:var(--zt);border:1.5px dashed var(--zone)"></i>公差域</span><span><i style="background:var(--feat);height:4px"></i>実際の上面</span><span><i style="background:#ffc400;opacity:.6;height:7px"></i>はみ出した部分</span></div></div>
+</div></section>
+
+<section class="band alt"><div class="in">
+<h2>まとめ</h2>
+<div class="mlist2">
+<div><b>データムは「どこから測るか」の約束</b>部品の位置と向きを1つに決め、設計・加工・検査の全員が同じ基準で測れるようにします。</div>
+<div><b>3点・2点・1点で6つの自由度を止める</b>第1データムで3つ、第2で2つ、第3で1つの自由度が止まり、合計6つすべてが決まります。</div>
+<div><b>向きや位置を規制するならデータムが必要</b>平行度・直角度・位置度などは、データムがないと「何に対して」が決まりません。形だけを見る平面度や真円度には不要です。</div>
+</div>
+<p style="margin-top:20px"><a href="../index.html#frame">公差記入枠の読み方を見る →</a>　<a href="../parts/index.html">部品で見る図面例へ →</a></p>
+</div></section>
+</main>
+<footer class="band"><div class="in">JIS B 0021（ISO 1101）の考え方に沿った学習用の解説です。図の誤差は見やすいように大きく拡大しており、評価方法は簡略化しています。実務では最新の規格と社内基準を確認してください。<p style="margin:10px 0 0">© 2026 Kazuki Suzawa. All rights reserved. 本サイトの文章・図・プログラムの無断転載・複製を禁じます。</p></div></footer>
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/datum.js"></script>
+</body>
+</html>
