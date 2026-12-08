@@ -26,6 +26,7 @@
 - `node --check assets/js/*.js` で構文チェック。
 - `python3 -m http.server` で開き、Playwright で PC（幅1200）とスマホ（幅390）のスクリーンショットを撮って確認する。
 - 文字と線の重なりは `getPointAtLength` で線をたどり、`<text>` の範囲に入る点を検出する。
+- ページを変更したら、言われなくてもプレビューのページ（claude.ai のアーティファクト、slug `3f479aa1-74fa-445a-8053-09adc28f8118`）も更新する。サイトと同じフォルダ構成（`index.html`、`datum/index.html`、`assets/...`）で上げ、トップの `index.html` だけ `<title>` の直後に `<meta name="claude:search">` を足す（リポジトリには入れない）。`parts/` を変えたときは `parts/index.html` と `parts.js` も含める。
 
 ## Git
 
