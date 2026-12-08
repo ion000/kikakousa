@@ -334,7 +334,9 @@ cdraw();
 
 /* ---------- 最大実体公差方式の図面の例 ---------- */
 {
-const tl=(x,y,b,u,l)=>lb(x,y,b)+`<text x="${f(x+b.length*8.6+2)}" y="${f(y-7)}" style="font-size:11px">${u}</text><text x="${f(x+b.length*8.6+2)}" y="${f(y+5)}" style="font-size:11px">${l}</text>`;
+/* 寸法の上下の許容差: 基準寸法の文字の実際の幅を測ってから、その右に置く */
+const tl=(x,y,b,u,l)=>`<g class="tol" data-x="${x}">`+lb(x,y,b)+`<text x="${f(x)}" y="${f(y-7)}" style="font-size:11px">${u}</text><text x="${f(x)}" y="${f(y+5)}" style="font-size:11px">${l}</text></g>`;
+const tolFix=()=>document.querySelectorAll('#mdw1 .tol,#mdw2 .tol').forEach(g=>{const t=g.querySelectorAll('text'),x=+g.dataset.x+t[0].getComputedTextLength()+3;t[1].setAttribute('x',f(x));t[2].setAttribute('x',f(x))});
 /* ボルトの通し穴 */
 {const X=60,Y=80,W=270,H=180,HX=[130,270],HY=[130,200],R=11;
 let s=ol(`M${X},${Y}H${X+W}V${Y+H}H${X}Z`);
@@ -342,7 +344,8 @@ for(const x of HX)for(const y of HY)s+=`<circle cx="${x}" cy="${y}" r="${R}" fil
 s+=ex2(X,Y-4,X,54)+ex2(HX[0],HY[0]-R-4,HX[0],54)+ex2(HX[1],HY[0]-R-4,HX[1],54)+dH(X,HX[0],60,'30',1)+dH(HX[0],HX[1],60,'60',1);
 s+=ex2(HX[1]+R+4,HY[0],386,HY[0])+ex2(HX[1]+R+4,HY[1],386,HY[1])+ex2(X+W+4,Y+H,386,Y+H)+dV(380,HY[0],HY[1],'30',1)+dV(380,HY[1],Y+H,'25',1);
 s+=dat(200,Y+H,0,'B')+dat(X,(HY[0]+HY[1])/2,90,'C');
-s+=tl(256,20,'4×φ10','+0.1','0')+fcf(256,28,'pos','φ0.1Ⓜ',['A','B','C'])+lead([346,52],[HX[1]+R*.72,HY[0]-R*.7]);
+/* 板の図を右に10・下に14ずらして、データム C の四角の余白と、上の許容差の文字と記入枠の場所をとる */
+const DX=10,DY=14;s=`<g transform="translate(${DX} ${DY})">${s}</g>`+tl(256,24,'4×φ10','+0.1','0')+fcf(256,36,'pos','φ0.1Ⓜ',['A','B','C'])+lead([346,60],[HX[1]+R*.72+DX,HY[0]-R*.7+DY]);
 $('#mdw1').innerHTML=s}
 /* ピンの真直度 */
 {const X=50,X1=390,YT=110,YB=170,DX=220;
@@ -351,4 +354,5 @@ s+=`<path class="ld" style="stroke-width:.8" d="M${DX},${YT}V${YB}"/>`+hd(DX,YB,
 s+=fcf(DX-50,40,'straight','φ0.05Ⓜ',[])+lead([DX,64],[DX,YT]);
 s+=lb((X+X1)/2,YB+60,'記入枠を寸法線につなぐ → 軸線が対象','ta','middle');
 $('#mdw2').innerHTML=s}
+tolFix();if(document.fonts)document.fonts.ready.then(tolFix);
 }
