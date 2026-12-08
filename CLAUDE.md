@@ -16,7 +16,7 @@
 ## 決まりごと
 
 - ビルドなし、ライブラリなし。classic script で `common.js` を先に読み込み、トップレベルの const を各ページで共有する。
-- パスはすべて相対パス（GitHub Pages のサブパスで動かすため）。例外は `404.html` で、`/kikakousa/` から始まる絶対パスを使う（独自ドメインに移すときは書き換える）。ページを足したら `sitemap.xml` と各ページの `nav.gnav` を更新する。
+- パスはすべて相対パス（GitHub Pages のサブパスで動かすため）。例外は `404.html` で、どの深さの URL でも表示されるため、`<base>` をスクリプトで決めている（`github.io` なら `/kikakousa/`、それ以外は `/`）。ページを足したら `sitemap.xml` と各ページの `nav.gnav` を更新する。
 - 3D は自前の SVG 描画（正投影、画家のアルゴリズム、裏面カリング）。半透明の公差域は不透明な色のタイルを `<g opacity=".15">` にまとめて最後に描く（タイルごとの透明度は色ムラの原因）。
 - Ⓜ は絵文字を使わない（iPhone で崩れる）。SVG は丸＋M、HTML は `fixM()` で `<span class="mm">M</span>` に置き換える。
 - 図の表記は JIS B 0021 / B 0023 に合わせる。データム三角形が寸法線の延長上なら軸線、外形線上なら面。
@@ -29,6 +29,12 @@
 - `python3 -m http.server` で開き、Playwright で PC（幅1200）とスマホ（幅390）のスクリーンショットを撮って確認する。
 - 文字と線の重なりは `getPointAtLength` で線をたどり、`<text>` の範囲に入る点を検出する。
 - ページを変更したら、言われなくてもプレビューのページ（claude.ai のアーティファクト、slug `3f479aa1-74fa-445a-8053-09adc28f8118`）も更新する。サイトと同じフォルダ構成（`index.html`、`datum/index.html`、`mistakes/index.html`、`contact/index.html`、`assets/...`）で上げ、トップの `index.html` だけ `<title>` の直後に `<meta name="claude:search">` を足す（リポジトリには入れない）。`parts/` を変えたときは `parts/index.html` と `parts.js` も含める。
+
+## 独自ドメインへの移行（予定）
+
+- ドメインは `sekkei-lab.com`（Cloudflare で取得）。このサイトは `kikakousa.sekkei-lab.com` で Cloudflare Pages から公開する（ビルドなし、出力フォルダはリポジトリの一番上）。アクセス解析は Cloudflare Web Analytics、検索のデータは Google Search Console（ドメインプロパティ）。
+- 新しい URL で開けることを確かめてから、次を書き換える：各ページの canonical と og:url、`sitemap.xml`、`robots.txt` の Sitemap（`https://ion000.github.io/kikakousa/` → `https://kikakousa.sekkei-lab.com/`）。
+- 古い `ion000.github.io/kikakousa/` からは、各ページの head で新しい URL へ転送する（パスとハッシュを引き継ぐ）。新しい URL が開けるようになる前には入れない。
 
 ## Git
 

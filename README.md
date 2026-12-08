@@ -14,12 +14,16 @@
 index.html            トップ（14種類の図鑑）
 parts/index.html      部品で見る図面の指示例
 datum/index.html      なぜデータムが必要なのか（アニメーション）
+mistakes/index.html   間違えやすい指示の例
+contact/index.html    お問い合わせ（Formspree）
 assets/
   css/style.css       全ページ共通のスタイル
   js/common.js        共通部品（記号、記入枠・データム・矢印・寸法、3D形状、Ⓜ表示）
   js/lab.js           トップページの図と操作
   js/parts.js         部品の例のデータと3D表示
   js/datum.js         データムのページのアニメーション
+  js/mistakes.js      間違えやすい例の図
+  js/contact.js       お問い合わせの送信
   img/favicon.svg     ファビコン
 404.html              ページが見つからないとき
 robots.txt / sitemap.xml   検索エンジン向け
