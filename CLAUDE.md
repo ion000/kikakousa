@@ -8,14 +8,15 @@
 - `parts/index.html` 部品で見る図面の指示例（7部品）
 - `datum/index.html` なぜデータムが必要なのか（6自由度、データムの順番、測定のばらつき、公差域の向き、軸・穴のデータム）
 - `mistakes/index.html` 間違えやすい指示の例（間違いと正しい指示の図を並べる）
+- `contact/index.html` お問い合わせ（Formspree に送信。フォームIDは `form#cf` の `data-id`。空なら送信ボタンを止めて「準備中」を出す）。各ページのフッターからリンクする
 - `assets/js/common.js` 共通の部品（SVG生成 `S`/`sv`、記入枠 `fcf`、データム `dat`、TED `ted`、矢印・寸法、3D形状 `pr`/`cx3`、Ⓜ表示 `fixM`）
-- `assets/js/lab.js` / `parts.js` / `datum.js` / `mistakes.js` 各ページのJS（`datum.js` と `mistakes.js` は `{ }` ブロックで囲んでいる）
+- `assets/js/lab.js` / `parts.js` / `datum.js` / `mistakes.js` / `contact.js` 各ページのJS（`datum.js`・`mistakes.js`・`contact.js` は `{ }` ブロックで囲んでいる）
 - `assets/css/style.css` 全ページ共通のスタイル
 
 ## 決まりごと
 
 - ビルドなし、ライブラリなし。classic script で `common.js` を先に読み込み、トップレベルの const を各ページで共有する。
-- パスはすべて相対パス（GitHub Pages のサブパスで動かすため）。ページを足したら `sitemap.xml` と各ページの `nav.gnav` を更新する。
+- パスはすべて相対パス（GitHub Pages のサブパスで動かすため）。例外は `404.html` で、`/kikakousa/` から始まる絶対パスを使う（独自ドメインに移すときは書き換える）。ページを足したら `sitemap.xml` と各ページの `nav.gnav` を更新する。
 - 3D は自前の SVG 描画（正投影、画家のアルゴリズム、裏面カリング）。半透明の公差域は不透明な色のタイルを `<g opacity=".15">` にまとめて最後に描く（タイルごとの透明度は色ムラの原因）。
 - Ⓜ は絵文字を使わない（iPhone で崩れる）。SVG は丸＋M、HTML は `fixM()` で `<span class="mm">M</span>` に置き換える。
 - 図の表記は JIS B 0021 / B 0023 に合わせる。データム三角形が寸法線の延長上なら軸線、外形線上なら面。
@@ -27,7 +28,7 @@
 - `node --check assets/js/*.js` で構文チェック。
 - `python3 -m http.server` で開き、Playwright で PC（幅1200）とスマホ（幅390）のスクリーンショットを撮って確認する。
 - 文字と線の重なりは `getPointAtLength` で線をたどり、`<text>` の範囲に入る点を検出する。
-- ページを変更したら、言われなくてもプレビューのページ（claude.ai のアーティファクト、slug `3f479aa1-74fa-445a-8053-09adc28f8118`）も更新する。サイトと同じフォルダ構成（`index.html`、`datum/index.html`、`mistakes/index.html`、`assets/...`）で上げ、トップの `index.html` だけ `<title>` の直後に `<meta name="claude:search">` を足す（リポジトリには入れない）。`parts/` を変えたときは `parts/index.html` と `parts.js` も含める。
+- ページを変更したら、言われなくてもプレビューのページ（claude.ai のアーティファクト、slug `3f479aa1-74fa-445a-8053-09adc28f8118`）も更新する。サイトと同じフォルダ構成（`index.html`、`datum/index.html`、`mistakes/index.html`、`contact/index.html`、`assets/...`）で上げ、トップの `index.html` だけ `<title>` の直後に `<meta name="claude:search">` を足す（リポジトリには入れない）。`parts/` を変えたときは `parts/index.html` と `parts.js` も含める。
 
 ## Git
 
