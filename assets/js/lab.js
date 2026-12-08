@@ -316,10 +316,10 @@ const mx=Math.max(...D),mn=Math.min(...D),vP=2*Math.max(Math.abs(mx),Math.abs(mn
 let vF=1e9,bs=0,bc=0;for(let k=-300;k<=300;k++){const s=k/1000;let h=-1e9,l=1e9;for(let i=0;i<=NS;i++){const r=D[i]-s*(U[i]-.5);h=Math.max(h,r);l=Math.min(l,r)}if(h-l<vF){vF=h-l;bs=s;bc=(h+l)/2}}
 const px=u=>X0+(X1-X0)*u,py=d=>Y0-d*K,pts=U.map((u,i)=>[px(u),py(D[i])]);
 let s=`<path d="${P([[X0,YB],[X1,YB],...pts.slice().reverse()])}Z" class="p"/>`;
-s+=`<path class="z" d="M${X0-24},${f(py(TP/2))}H${X1+24}V${f(py(-TP/2))}H${X0-24}Z"/>`;
-const am=(mx+mn)/2;s+=`<path d="M${X0-12},${f(py(am+TA/2))}H${X1+12}V${f(py(am-TA/2))}H${X0-12}Z" fill="var(--c2)" fill-opacity=".14" stroke="var(--c2)" stroke-width="1.6" stroke-dasharray="6 3"/>`;
-const fp=e=>[[X0-3,py(bc-bs*.5+e)],[X1+3,py(bc+bs*.5+e)]],fa=fp(TF/2),fb=fp(-TF/2);s+=`<path d="${P([...fa,...fb.reverse()])}Z" fill="var(--c3)" fill-opacity=".22" stroke="none"/><path d="${P(fa)}${P(fp(-TF/2))}" stroke="var(--c3)" stroke-width="1.8" fill="none"/>`;
-s+=`<path class="a" d="${P(pts)}"/>`+OUT(pts,D.map(d=>Math.abs(d)-TP/2));
+const nP=vP>TP+1e-9,nA=vA>TA+1e-9,nF=vF>TF+1e-9;s+=`<path class="z" d="M${X0-24},${f(py(TP/2))}H${X1+24}V${f(py(-TP/2))}H${X0-24}Z"${nP?' style="stroke-width:3"':''}/>`;
+const am=(mx+mn)/2;s+=`<path d="M${X0-12},${f(py(am+TA/2))}H${X1+12}V${f(py(am-TA/2))}H${X0-12}Z" fill="var(--c2)" fill-opacity=".14" stroke="var(--c2)" stroke-width="${nA?3:1.6}" stroke-dasharray="6 3"/>`;
+const fp=e=>[[X0-3,py(bc-bs*.5+e)],[X1+3,py(bc+bs*.5+e)]],fa=fp(TF/2),fb=fp(-TF/2);s+=`<path d="${P([...fa,...fb.reverse()])}Z" fill="var(--c3)" fill-opacity=".22" stroke="none"/><path d="${P(fa)}${P(fp(-TF/2))}" stroke="var(--c3)" stroke-width="${nF?3.2:1.8}" fill="none"/>`;
+s+=`<path class="a" d="${P(pts)}"/>`+OUT(pts,D.map((d,i)=>Math.max(Math.abs(d)-TP/2,Math.abs(d-am)-TA/2,Math.abs(d-(bc+bs*(U[i]-.5)))-TF/2)));
 /* 図面の指示 */
 const CF=[['sprof','0.2',['A'],'var(--zone)'],['para','0.1',['A'],'var(--c2)'],['flat','0.04',[],'var(--c3)']];CF.forEach((q,i)=>{const y=10+24*i,w2=fw(q[1],q[2]);s+=fcf(300,y,q[0],q[1],q[2])+`<rect x="300" y="${y}" width="${w2}" height="24" fill="${q[3]}" fill-opacity=".16" pointer-events="none"/><rect x="289" y="${y}" width="8" height="24" fill="${q[3]}"/>`});s+=lead([350,82],[350,py(D[Math.round(NS*(350-X0)/(X1-X0))])]);
 s+=ex2(X1+4,Y0,500,Y0)+ex2(X1+4,YB,500,YB)+dV(494,Y0,YB,'20',1)+dat(220,YB,0,'A');

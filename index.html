@@ -126,10 +126,10 @@
 
 <section class="band alt" id="combo"><div class="in">
 <h2>1つの面に、公差を重ねて指示する</h2>
-<p style="max-width:46em;margin-top:0">1つの面に、位置・向き・形の公差を重ねて指示することがあります。外側の大きな公差で位置をおおまかに決め、内側の小さな公差で向きや形だけを厳しくする考え方です。上面の高さ・傾き・凸凹を動かして、3つの公差の合否がどう変わるかを見てください。記入枠と公差域は、同じ色でつないでいます。</p>
+<p style="max-width:46em;margin-top:0">1つの面に、位置・向き・形の公差を重ねて指示することがあります。外側の大きな公差で位置をおおまかに決め、内側の小さな公差で向きや形だけを厳しくする考え方です。上面の高さ・傾き・凸凹を動かして、3つの公差の合否がどう変わるかを見てください。記入枠と公差域は、同じ色でつないでいます。どれかの公差域からはみ出すと、その部分が黄色くなり、はみ出した公差域の線が太くなります。</p>
 <div class="dgrid">
 <div class="sheet"><svg id="csv2" class="d2" viewBox="0 0 520 360" role="img" aria-label="1つの面に面の輪郭度・平行度・平面度を重ねて指示した図と、それぞれの公差域"></svg>
-<div class="legend"><span><i style="background:var(--zt);border:1.5px dashed var(--zone)"></i>面の輪郭度 0.2（位置）</span><span><i style="background:color-mix(in srgb,var(--c2) 14%,transparent);border:1.5px dashed var(--c2);height:10px"></i>平行度 0.1（向き）</span><span><i style="background:color-mix(in srgb,var(--c3) 22%,transparent);border-top:2px solid var(--c3);border-bottom:2px solid var(--c3);height:8px"></i>平面度 0.04（形）</span><span><i style="background:var(--feat);height:4px"></i>実際の上面</span><span>ずれは約 500 倍に拡大</span></div></div>
+<div class="legend"><span><i style="background:var(--zt);border:1.5px dashed var(--zone)"></i>面の輪郭度 0.2（位置）</span><span><i style="background:color-mix(in srgb,var(--c2) 14%,transparent);border:1.5px dashed var(--c2);height:10px"></i>平行度 0.1（向き）</span><span><i style="background:color-mix(in srgb,var(--c3) 22%,transparent);border-top:2px solid var(--c3);border-bottom:2px solid var(--c3);height:8px"></i>平面度 0.04（形）</span><span><i style="background:var(--feat);height:4px"></i>実際の上面</span><span><i style="background:#ffc400;opacity:.6;height:7px"></i>どれかの公差域からはみ出した部分</span><span>ずれは約 500 倍に拡大</span></div></div>
 <div>
 <label for="cof" style="display:block;font-weight:500">高さのずれ <output id="cofo" style="float:right;font-weight:700"></output></label>
 <input type="range" id="cof" min="-0.1" max="0.1" step="0.005" value="0.03">
