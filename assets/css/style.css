@@ -190,3 +190,15 @@ nav.gnav .gtabs a[aria-current=page]{border-bottom-color:#fff}
 
 .tedi{display:inline-block;border:1.5px solid currentColor;padding:0 .35em;line-height:1.35;font-weight:700;font-variant-numeric:tabular-nums}
 #tmode button{min-height:44px;padding:0 14px}
+
+/* 間違えやすい例 */
+.mkl{display:grid;gap:clamp(28px,4vw,48px)}
+.mk h3{font-size:20px;color:var(--ink);font-weight:900;margin:0 0 12px;padding-top:10px;border-top:3px solid var(--zone);text-wrap:balance}
+.mpair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.mpair figure{margin:0}.mpair figcaption{padding:6px 12px;border-top:1px solid var(--rule)}
+.bd{display:inline-block;font-size:14px;font-weight:700;padding:2px 10px;border-radius:99px}
+.bd.ng{background:var(--zone);color:#fff}.bd.ok{background:color-mix(in srgb,var(--feat) 14%,var(--bg));color:var(--feat)}
+.mtx{margin:10px 0 0}.mtx b{display:block}
+.cklist{display:grid;gap:8px;padding-left:1.6em;margin:12px 0 0;max-width:46em}
+.cklist a{color:inherit;text-underline-offset:3px}
+@media(max-width:600px){.mpair{grid-template-columns:minmax(0,1fr);gap:24px}}

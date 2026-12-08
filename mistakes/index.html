@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>間違えやすい幾何公差の指示｜幾何公差ビジュアル図鑑</title>
+<meta name="description" content="幾何公差の図面指示で間違えやすい10の例を、間違った指示と正しい指示の図で見比べて解説。矢印やデータム記号の位置、記入枠の φ とデータム、共通データム、TED、Ⓜ の使いどころがわかります。">
+<link rel="canonical" href="https://ion000.github.io/kikakousa/mistakes/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="間違えやすい幾何公差の指示｜幾何公差ビジュアル図鑑">
+<meta property="og:description" content="幾何公差の図面指示で間違えやすい10の例を、間違った指示と正しい指示の図で見比べて解説。矢印やデータム記号の位置、記入枠の φ とデータム、共通データム、TED、Ⓜ の使いどころがわかります。">
+<meta property="og:url" content="https://ion000.github.io/kikakousa/mistakes/">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<nav class="gnav" aria-label="サイト内のページ"><div class="in"><a class="gbrand" href="../index.html">幾何公差ビジュアル図鑑</a><div class="gtabs scroll"><a href="../index.html">図鑑トップ</a><a href="../datum/index.html">なぜデータム？</a><a href="../parts/index.html">部品で見る図面例</a><a href="../mistakes/index.html" aria-current="page">間違えやすい例</a></div></div></nav>
+<header class="band"><div class="in">
+<h1>間違えやすい幾何公差の指示</h1>
+<p>図面でよく見かける間違いを、「間違い」と「正しい」の図で並べました。どれも小さな書き方の違いですが、読む人によって意味が変わったり、ねらった規制ができなくなったりします。</p>
+<nav class="toc" aria-label="このページの目次"><span class="tl">このページの内容</span><div class="scroll"><a href="#pos">矢印とデータム記号の位置</a><a href="#frame">記入枠の書き方</a><a href="#dim">寸法との組み合わせ</a><a href="#check">チェックリスト</a></div></nav>
+</div></header>
+<main>
+<section class="band" id="pos"><div class="in">
+<h2>矢印とデータム記号の位置</h2>
+<div class="mkl">
+<article class="mk" id="m-coax">
+<h3>軸線を指示したいのに、矢印を寸法線からずらしている</h3>
+<div class="mpair">
+<div><figure class="sheet"><svg class="d2" viewBox="0 0 300 230" data-f="coax" data-g="0" role="img" aria-label="間違った指示の図"></svg><figcaption><span class="bd ng">✕ 間違い</span></figcaption></figure>
+<p class="mtx"><b>何が困るか</b>外形線に当てた矢印は、軸線ではなく表面（外周の線）を指します。同軸度のつもりでも、軸線の同軸度としては読めません。</p></div>
+<div><figure class="sheet"><svg class="d2" viewBox="0 0 300 230" data-f="coax" data-g="1" role="img" aria-label="正しい指示の図"></svg><figcaption><span class="bd ok">○ 正しい</span></figcaption></figure>
+<p class="mtx"><b>直し方</b>軸線や中心平面を指示するときは、矢印を寸法線の延長上に当て、寸法線の矢印と向かい合わせにします。</p></div>
+</div>
+</article>
+<article class="mk" id="m-datax">
+<h3>データム記号を外形線に付けて、軸線のつもりになっている</h3>
+<div class="mpair">
+<div><figure class="sheet"><svg class="d2" viewBox="0 0 300 230" data-f="datax" data-g="0" role="img" aria-label="間違った指示の図"></svg><figcaption><span class="bd ng">✕ 間違い</span></figcaption></figure>
+<p class="mtx"><b>何が困るか</b>寸法線から離して外形線に付けたデータム記号は、外周の表面（母線）がデータムになります。軸線を基準に測るつもりでも、図面からはそう読めません。</p></div>
+<div><figure class="sheet"><svg class="d2" viewBox="0 0 300 230" data-f="datax" data-g="1" role="img" aria-label="正しい指示の図"></svg><figcaption><span class="bd ok">○ 正しい</span></figcaption></figure>
+<p class="mtx"><b>直し方</b>軸線をデータムにするときは、データムの三角記号を寸法線の延長上に置きます。三角記号が寸法線の矢印の代わりになります。</p></div>
+</div>
+</article>
+</div>
+</div></section>
+
+<section class="band alt" id="frame"><div class="in">
+<h2>記入枠の書き方</h2>
+<div class="mkl">
+<article class="mk" id="m-flat">
+<h3>平面度にデータムを書いている</h3>
+<div class="mpair">
+<div><figure class="sheet"><svg class="d2" viewBox="0 0 300 230" data-f="flat" data-g="0" role="img" aria-label="間違った指示の図"></svg><figcaption><span class="bd ng">✕ 間違い</span></figcaption></figure>
+<p class="mtx"><b>何が困るか</b>平面度は形だけを見る公差で、データムを使いません。データムを書いても意味がなく、読む人によって解釈が分かれます。</p></div>
+<div><figure class="sheet"><svg class="d2" viewBox="0 0 300 230" data-f="flat" data-g="1" role="img" aria-label="正しい指示の図"></svg><figcaption><span class="bd ok">○ 正しい</span></figcaption></figure>
+<p class="mtx"><b>直し方</b>平面度はデータム欄なしで書きます。底面に対する傾きも決めたいなら、平行度（データム A）を使います。</p></div>
+</div>
+</article>
+<article class="mk" id="m-perp">
+<h3>直角度にデータムを書いていない</h3>
+<div class="mpair">
+<div><figure class="sheet"><svg class="d2" viewBox="0 0 300 230" data-f="perp" data-g="0" role="img" aria-label="間違った指示の図"></svg><figcaption><span class="bd ng">✕ 間違い</span></figcaption></figure>
+<p class="mtx"><b>何が困るか</b>直角度は「何に対して直角か」を決める公差なので、データムがないと公差域の向きが決まりません。</p></div>
+<div><figure class="sheet"><svg class="d2" viewBox="0 0 300 230" data-f="perp" data-g="1" role="img" aria-label="正しい指示の図"></svg><figcaption><span class="bd ok">○ 正しい</span></figcaption></figure>
+<p class="mtx"><b>直し方</b>記入枠の3つ目の欄にデータムを書き、基準にする面にデータム記号を付けます。</p></div>
+</div>
+</article>
+<article class="mk" id="m-cyl">
+<h3>円筒度に φ を付けている</h3>
+<div class="mpair">
+<div><figure class="sheet"><svg class="d2" viewBox="0 0 300 230" data-f="cyl" data-g="0" role="img" aria-label="間違った指示の図"></svg><figcaption><span class="bd ng">✕ 間違い</span></figcaption></figure>
+<p class="mtx"><b>何が困るか</b>円筒度の公差域は「半径の差が t の同軸2円筒」で、直径の円筒ではありません。φ を付けると意味が通らなくなります。真円度も同じです。</p></div>
+<div><figure class="sheet"><svg class="d2" viewBox="0 0 300 230" data-f="cyl" data-g="1" role="img" aria-label="正しい指示の図"></svg><figcaption><span class="bd ok">○ 正しい</span></figcaption></figure>
+<p class="mtx"><b>直し方</b>円筒度・真円度の公差値には φ を付けません。φ を付けるのは、軸線の真直度・位置度・同軸度など、公差域が円や円筒になるときです。</p></div>
+</div>
+</article>
+<article class="mk" id="m-phi">
+<h3>穴の位置度に φ を付け忘れている</h3>
+<div class="mpair">
+<div><figure class="sheet"><svg class="d2" viewBox="0 0 300 230" data-f="phi" data-g="0" role="img" aria-label="間違った指示の図"></svg><figcaption><span class="bd ng">✕ 間違い</span></figcaption></figure>
+<p class="mtx"><b>何が困るか</b>φ がないと、公差域は矢印の向きの「幅 0.1 の平行2直線」になり、一方向しか規制されません。横方向にずれても合格になってしまいます。</p></div>
+<div><figure class="sheet"><svg class="d2" viewBox="0 0 300 230" data-f="phi" data-g="1" role="img" aria-label="正しい指示の図"></svg><figcaption><span class="bd ok">○ 正しい</span></figcaption></figure>
+<p class="mtx"><b>直し方</b>穴やピンの中心の位置度には、公差値の前に φ を付けます。公差域が真位置を中心にした円（円筒）になり、どの向きのずれも規制できます。</p></div>
+</div>
+</article>
+<article class="mk" id="m-common">
+<h3>共通データムを「A」「B」と2つの欄に分けて書いている</h3>
+<div class="mpair">
+<div><figure class="sheet"><svg class="d2" viewBox="0 0 300 230" data-f="common" data-g="0" role="img" aria-label="間違った指示の図"></svg><figcaption><span class="bd ng">✕ 間違い</span></figcaption></figure>
+<p class="mtx"><b>何が困るか</b>2つの欄に分けると、A が第1データム、B が第2データムという意味になります。2つの軸受部で支えて回す状態（共通の軸線）を表せません。</p></div>
+<div><figure class="sheet"><svg class="d2" viewBox="0 0 300 230" data-f="common" data-g="1" role="img" aria-label="正しい指示の図"></svg><figcaption><span class="bd ok">○ 正しい</span></figcaption></figure>
+<p class="mtx"><b>直し方</b>2つの形体でつくる共通の軸線を基準にするときは、1つの欄に「A-B」と書きます。円周振れや全振れでよく使う書き方です。</p></div>
+</div>
+</article>
+</div>
+</div></section>
+
+<section class="band" id="dim"><div class="in">
+<h2>寸法との組み合わせ</h2>
+<div class="mkl">
+<article class="mk" id="m-ted">
+<h3>位置度の位置を ± 寸法で書いている</h3>
+<div class="mpair">
+<div><figure class="sheet"><svg class="d2" viewBox="0 0 300 230" data-f="ted" data-g="0" role="img" aria-label="間違った指示の図"></svg><figcaption><span class="bd ng">✕ 間違い</span></figcaption></figure>
+<p class="mtx"><b>何が困るか</b>± 寸法と位置度の両方で位置を決めることになり、どちらで判定するのかが決まりません。公差域の中心（真位置）も決まりません。</p></div>
+<div><figure class="sheet"><svg class="d2" viewBox="0 0 300 230" data-f="ted" data-g="1" role="img" aria-label="正しい指示の図"></svg><figcaption><span class="bd ok">○ 正しい</span></figcaption></figure>
+<p class="mtx"><b>直し方</b>位置度で規制する位置は、枠で囲んだ TED（理論的に正確な寸法）で書きます。ずれの許し方は位置度の公差値だけで決まります。</p></div>
+</div>
+</article>
+<article class="mk" id="m-angle">
+<h3>傾斜度の角度に ± を付けている</h3>
+<div class="mpair">
+<div><figure class="sheet"><svg class="d2" viewBox="0 0 300 230" data-f="angle" data-g="0" role="img" aria-label="間違った指示の図"></svg><figcaption><span class="bd ng">✕ 間違い</span></figcaption></figure>
+<p class="mtx"><b>何が困るか</b>角度の ± と傾斜度の両方で同じ向きを規制することになり、二重の指示になります。どちらが優先されるのかも分かりません。</p></div>
+<div><figure class="sheet"><svg class="d2" viewBox="0 0 300 230" data-f="angle" data-g="1" role="img" aria-label="正しい指示の図"></svg><figcaption><span class="bd ok">○ 正しい</span></figcaption></figure>
+<p class="mtx"><b>直し方</b>傾斜度では、角度を枠で囲んだ TED にします。角度のずれは、傾斜度の公差域の幅（平行2平面の間隔）で規制します。</p></div>
+</div>
+</article>
+<article class="mk" id="m-mmc">
+<h3>圧入する穴の位置度に Ⓜ を付けている</h3>
+<div class="mpair">
+<div><figure class="sheet"><svg class="d2" viewBox="0 0 300 230" data-f="mmc" data-g="0" role="img" aria-label="間違った指示の図"></svg><figcaption><span class="bd ng">✕ 間違い</span></figcaption></figure>
+<p class="mtx"><b>何が困るか</b>Ⓜ を付けると、穴が大きく仕上がったぶん位置のずれも多く許されます。軸受を圧入する穴のように、位置そのものが機能を決める所では、位置が緩んでしまいます。</p></div>
+<div><figure class="sheet"><svg class="d2" viewBox="0 0 300 230" data-f="mmc" data-g="1" role="img" aria-label="正しい指示の図"></svg><figcaption><span class="bd ok">○ 正しい</span></figcaption></figure>
+<p class="mtx"><b>直し方</b>圧入穴やはめあいで位置を決める穴には Ⓜ を付けません。Ⓜ は、ボルトの通し穴のように「相手が通ればよい」所に使います。</p></div>
+</div>
+</article>
+</div>
+</div></section>
+
+<section class="band alt" id="check"><div class="in">
+<h2>図面を出す前のチェックリスト</h2>
+<p style="max-width:46em;margin-top:0">項目を押すと、その例に移動します。</p>
+<ol class="cklist"><li><a href="#m-coax">矢印は、面なら外形線、軸線なら寸法線の延長上に当てたか</a></li><li><a href="#m-datax">データム記号も、面か軸線かで位置を分けたか</a></li><li><a href="#m-flat">形状公差（真直度・平面度・真円度・円筒度）にデータムを書いていないか</a></li><li><a href="#m-perp">姿勢・位置・振れの公差に、データムを書いたか</a></li><li><a href="#m-cyl">φ は、公差域が円や円筒になるときだけ付けたか</a></li><li><a href="#m-phi">穴やピンの位置度に φ を付けたか</a></li><li><a href="#m-common">共通の軸線は「A-B」と1つの欄に書いたか</a></li><li><a href="#m-ted">位置度・輪郭度・傾斜度の位置や角度は TED（枠付き）で書いたか</a></li><li><a href="#m-mmc">Ⓜ は「相手が通ればよい」所だけに付けたか</a></li><li><a href="../datum/index.html#order">データムの順番は、組み付ける順番に合っているか</a></li></ol>
+<p style="margin-top:20px"><a href="../index.html#frame">公差記入枠の読み方を見る →</a>　<a href="../index.html#ted">TED の説明を見る →</a>　<a href="../index.html#mmc">Ⓜ の説明を見る →</a></p>
+</div></section>
+</main>
+<footer class="band"><div class="in">JIS B 0021（ISO 1101）の考え方に沿った学習用の解説です。図の誤差は見やすいように大きく拡大しており、評価方法は簡略化しています。実務では最新の規格と社内基準を確認してください。<p style="margin:10px 0 0">© 2026 Kazuki Suzawa. All rights reserved. 本サイトの文章・図・プログラムの無断転載・複製を禁じます。</p></div></footer>
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/mistakes.js"></script>
+</body>
+</html>

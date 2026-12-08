@@ -4,11 +4,12 @@
 
 ## 構成
 
-- `index.html` トップ（14種類の公差の図と操作、図面例、記入枠、データム、寸法公差との違い、Ⓜ、一覧表）
+- `index.html` トップ（14種類の公差の図と操作、図面例、記入枠、データム、寸法公差との違い、TED、Ⓜ、一覧表）
 - `parts/index.html` 部品で見る図面の指示例（7部品）
-- `datum/index.html` なぜデータムが必要なのか（6自由度、測定のばらつき、公差域の向き、軸・穴のデータム）
+- `datum/index.html` なぜデータムが必要なのか（6自由度、データムの順番、測定のばらつき、公差域の向き、軸・穴のデータム）
+- `mistakes/index.html` 間違えやすい指示の例（間違いと正しい指示の図を並べる）
 - `assets/js/common.js` 共通の部品（SVG生成 `S`/`sv`、記入枠 `fcf`、データム `dat`、TED `ted`、矢印・寸法、3D形状 `pr`/`cx3`、Ⓜ表示 `fixM`）
-- `assets/js/lab.js` / `parts.js` / `datum.js` 各ページのJS（`datum.js` は `{ }` ブロックで囲んでいる）
+- `assets/js/lab.js` / `parts.js` / `datum.js` / `mistakes.js` 各ページのJS（`datum.js` と `mistakes.js` は `{ }` ブロックで囲んでいる）
 - `assets/css/style.css` 全ページ共通のスタイル
 
 ## 決まりごと
@@ -26,7 +27,7 @@
 - `node --check assets/js/*.js` で構文チェック。
 - `python3 -m http.server` で開き、Playwright で PC（幅1200）とスマホ（幅390）のスクリーンショットを撮って確認する。
 - 文字と線の重なりは `getPointAtLength` で線をたどり、`<text>` の範囲に入る点を検出する。
-- ページを変更したら、言われなくてもプレビューのページ（claude.ai のアーティファクト、slug `3f479aa1-74fa-445a-8053-09adc28f8118`）も更新する。サイトと同じフォルダ構成（`index.html`、`datum/index.html`、`assets/...`）で上げ、トップの `index.html` だけ `<title>` の直後に `<meta name="claude:search">` を足す（リポジトリには入れない）。`parts/` を変えたときは `parts/index.html` と `parts.js` も含める。
+- ページを変更したら、言われなくてもプレビューのページ（claude.ai のアーティファクト、slug `3f479aa1-74fa-445a-8053-09adc28f8118`）も更新する。サイトと同じフォルダ構成（`index.html`、`datum/index.html`、`mistakes/index.html`、`assets/...`）で上げ、トップの `index.html` だけ `<title>` の直後に `<meta name="claude:search">` を足す（リポジトリには入れない）。`parts/` を変えたときは `parts/index.html` と `parts.js` も含める。
 
 ## Git
 
