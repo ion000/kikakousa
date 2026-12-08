@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>幾何公差ビジュアル図鑑</title>
-<meta name="description" content="14種類の幾何公差（真直度・平面度・位置度・振れなど）を、動かせる2D・3Dの図で解説。公差域と実際の形を重ねて、合否の考え方や図面への記入方法、最大実体公差方式までわかります。">
+<meta name="description" content="14種類の幾何公差（真直度・平面度・位置度・振れなど）を、動かせる2D・3Dの図で解説。公差域と実際の形を重ねて、合否の考え方や図面への記入方法、TED（理論的に正確な寸法）、最大実体公差方式までわかります。">
 <link rel="canonical" href="https://ion000.github.io/kikakousa/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="幾何公差ビジュアル図鑑">
-<meta property="og:description" content="14種類の幾何公差（真直度・平面度・位置度・振れなど）を、動かせる2D・3Dの図で解説。公差域と実際の形を重ねて、合否の考え方や図面への記入方法、最大実体公差方式までわかります。">
+<meta property="og:description" content="14種類の幾何公差（真直度・平面度・位置度・振れなど）を、動かせる2D・3Dの図で解説。公差域と実際の形を重ねて、合否の考え方や図面への記入方法、TED（理論的に正確な寸法）、最大実体公差方式までわかります。">
 <meta property="og:url" content="https://ion000.github.io/kikakousa/">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary">
@@ -22,7 +22,7 @@
 <header class="band"><div class="in">
 <h1>幾何公差ビジュアル図鑑</h1>
 <p>14種類の幾何公差を、図面のように描いて動かせるようにしました。赤い「公差域」の中に、青い「実際の形」が収まっていれば合格です。</p>
-<nav class="toc" aria-label="このページの目次"><span class="tl">このページの内容</span><div class="scroll"><a href="#lab">14種類を試す</a><a href="#frame">記入枠の読み方</a><a href="#datum">データム</a><a href="#size">寸法公差との違い</a><a href="#mmc">最大実体公差方式</a><a href="#list">一覧表</a></div></nav>
+<nav class="toc" aria-label="このページの目次"><span class="tl">このページの内容</span><div class="scroll"><a href="#lab">14種類を試す</a><a href="#frame">記入枠の読み方</a><a href="#datum">データム</a><a href="#size">寸法公差との違い</a><a href="#ted">TED</a><a href="#mmc">最大実体公差方式</a><a href="#list">一覧表</a></div></nav>
 </div></header>
 
 <section class="band" id="lab"><div class="in lab">
@@ -97,7 +97,34 @@
 </figure>
 </div></section>
 
-<section class="band" id="mmc"><div class="in">
+<section class="band" id="ted"><div class="in">
+<h2>枠で囲んだ寸法「TED」は、公差のない狙いの値</h2>
+<p style="max-width:46em;margin-top:0">図面で <span class="tedi">40</span> のように四角い枠で囲んだ寸法を、TED（理論的に正確な寸法）と呼びます。TED には ± の公差を付けず、普通公差も当てはまりません。TED は「公差域の中心をどこに置くか」だけを決め、許されるずれは記入枠の幾何公差（位置度や輪郭度など）で決めます。</p>
+<div class="dgrid">
+<div class="sheet"><svg id="tsv" class="d2" viewBox="0 0 520 290" role="img" aria-label="±寸法とTEDでの穴の位置の指示と、穴の中心のまわりの公差域の比較" style="touch-action:pan-y"></svg>
+<div class="legend"><span><i style="background:var(--zt);border:1.5px dashed var(--zone)"></i>いまの指示の公差域</span><span><i style="border-top:1.5px dashed var(--ink);height:0"></i>もう一方の公差域</span><span><i style="background:var(--feat);height:10px;width:10px;border-radius:50%"></i>穴の中心</span><span>右の拡大図はドラッグで動かせます</span></div></div>
+<div>
+<div class="seg" id="tmode" role="group" aria-label="指示のしかた"><button type="button" data-m="0">± 寸法で指示</button><button type="button" data-m="1">TED と位置度で指示</button></div>
+<p id="ttx" class="dtx" aria-live="polite"></p>
+<label for="tdx" style="display:block;font-weight:500;margin-top:8px">穴の中心の左右のずれ <output id="tdxo" style="float:right;font-weight:700"></output></label>
+<input type="range" id="tdx" min="-0.15" max="0.15" step="0.005" value="0.12">
+<label for="tdy" style="display:block;font-weight:500">穴の中心の上下のずれ <output id="tdyo" style="float:right;font-weight:700"></output></label>
+<input type="range" id="tdy" min="-0.15" max="0.15" step="0.005" value="0.03">
+<div class="ver" id="tver" aria-live="polite"></div>
+<p style="font-size:14px;color:var(--mute)">穴の中心のまわりは、約 400 倍に拡大しています。</p>
+</div>
+</div>
+<div class="mlist2">
+<div><b>枠で囲み、± を付けない</b>TED は <span class="tedi">40</span> や <span class="tedi">30°</span> のように枠で囲んで書きます。± を付けたり、普通公差を当てはめたりはしません。ずれの許し方は、すべて幾何公差の側で決めます。</div>
+<div><b>幾何公差とセットで使う</b>TED だけでは意味を持ちません。位置度・面の輪郭度・線の輪郭度・傾斜度などと組み合わせて、データムから公差域の中心（真位置）までの距離や角度を表します。</div>
+<div><b>データムから測る</b>TED はデータムを基準にした寸法です。どの面から測るかは、記入枠のデータムの順番で決まります。<a href="datum/index.html#order">データムの順番を見る →</a></div>
+<div><b>ずれが積み重ならない</b>± 寸法を穴から穴へと続けて書くと、それぞれのずれが足し算で積み重なります。TED はすべて正確な値なので、続けて書いても積み重ならず、どの穴も同じ大きさの公差域に入ります。</div>
+<div><b>円の公差域は、どの向きにも公平</b>± 寸法の公差域は四角になり、斜め方向だけ多くずれを許してしまいます。TED と φ 付きの位置度なら円になり、どの向きにも同じだけ許せます。四角の角を通る円は、面積が約 1.5 倍です。</div>
+<div><b>角度やピッチ円にも使う</b>傾斜度の角度、ボルト穴のピッチ円の直径や等分の角度、輪郭度で決める曲面の形（CAD データ）も TED です。ASME（米国の規格）では Basic Dimension（基本寸法）と呼びます。</div>
+</div>
+</div></section>
+
+<section class="band alt" id="mmc"><div class="in">
 <h2>Ⓜ が付くと、穴が大きいほど位置ずれを許せる</h2>
 <div class="two" style="align-items:start">
 <div>
@@ -149,7 +176,7 @@
 </div>
 </div></section>
 
-<section class="band alt" id="list"><div class="in">
+<section class="band" id="list"><div class="in">
 <h2>14種類の一覧</h2>
 <div class="scroll"><table class="stack"><thead><tr><th>分類</th><th>記号</th><th>名称</th><th>データム</th><th>公差域</th></tr></thead><tbody id="tb"></tbody></table></div>
 </div></section>

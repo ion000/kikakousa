@@ -187,3 +187,6 @@ nav.gnav .gtabs a[aria-current=page]{border-bottom-color:#fff}
 .cl2.on{background:var(--feat);border:1px solid var(--feat);color:#fff}
 .cl2.none{border-style:solid}
 .ar2{color:var(--mute)}
+
+.tedi{display:inline-block;border:1.5px solid currentColor;padding:0 .35em;line-height:1.35;font-weight:700;font-variant-numeric:tabular-nums}
+#tmode button{min-height:44px;padding:0 14px}
