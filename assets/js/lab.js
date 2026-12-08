@@ -273,13 +273,13 @@ hs.addEventListener('input',mm);hp.addEventListener('input',mm);const mro=new Re
 /* ---------- TED: ±寸法と位置度の公差域の比較 ---------- */
 {
 const tsv=$('#tsv'),tx=$('#tdx'),ty=$('#tdy');let tm=1;
-const ZX=425,ZY=150,ZH=90,ZK=420,TV=.28;
+const ZX=425,ZY=150,ZH=90,ZK=420,TV=.2;
 const sg=v=>(v>0?'+':v<0?'−':'±')+Math.abs(v).toFixed(3);
 const tdraw=()=>{const dx=+tx.value,dy=+ty.value;
 let s=ol('M60,60H240V180H60Z')+`<circle cx="180" cy="105" r="18" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.8"/>`+cl('M152,105H208M180,77V133');
 s+=ex2(60,184,60,218)+ex2(180,127,180,218)+ex2(244,180,274,180)+ex2(202,105,274,105);
 s+=dH(60,180,212,tm?'40':'40±0.1',tm)+dV(268,105,180,tm?'25':'25±0.1',tm);
-if(tm)s+=fcf(120,20,'pos','φ0.28',['A','B'])+`<path class="ld" d="M180,44V87"/>`+hd(180,87,Math.PI/2)+dat(210,180,0,'A')+dat(60,80,90,'B');
+if(tm)s+=fcf(120,20,'pos','φ0.2',['A','B'])+`<path class="ld" d="M180,44V87"/>`+hd(180,87,Math.PI/2)+dat(210,180,0,'A')+dat(60,80,90,'B');
 else s+=lb(150,40,'φ12','','middle')+lead([150,46],[171.8,89]);
 /* 拡大図 */
 const sq=.1*ZK,cr=TV/2*ZK,hx=ZX+dx*ZK,hy=ZY-dy*ZK;
@@ -288,14 +288,14 @@ const zs=`<rect x="${f(ZX-sq)}" y="${f(ZY-sq)}" width="${f(2*sq)}" height="${f(2
 s+=tm?zs+zc:zc+zs;
 s+=cl(`M${ZX-ZH},${ZY}H${ZX+ZH}M${ZX},${ZY-ZH}V${ZY+ZH}`);
 s+=`<path d="M${ZX},${ZY}L${f(hx)},${f(hy)}" stroke="var(--feat)" stroke-width="1.5"/><circle cx="${f(hx)}" cy="${f(hy)}" r="6" fill="var(--feat)" stroke="#fff" stroke-width="1.5" style="cursor:grab"/>`;
-s+=lb(ZX,ZY-ZH-10,'穴の中心のまわりを拡大','','middle')+lb(ZX,ZY+ZH+22,tm?'円：φ0.28':'四角：±0.1','tz','middle');
+s+=lb(ZX,ZY-ZH-10,'穴の中心のまわりを拡大','','middle')+lb(ZX,ZY+ZH+22,tm?'円：φ0.2':'四角：±0.1','tz','middle');
 tsv.innerHTML=s;
 const okS=Math.abs(dx)<=.1+1e-9&&Math.abs(dy)<=.1+1e-9,pv=2*Math.hypot(dx,dy),okT=pv<=TV+1e-9,ok=tm?okT:okS,v=$('#tver');
 v.className='ver '+(ok?'ok':'ng');
-const lS=`± 寸法（±0.1 の四角）：${okS?'合格':'不合格'}`,lT=`TED と位置度（φ0.28 の円）：位置度 φ${pv.toFixed(3)} で${okT?'合格':'不合格'}`;
+const lS=`± 寸法（±0.1 の四角）：${okS?'合格':'不合格'}`,lT=`TED と位置度（φ0.2 の円）：位置度 φ${pv.toFixed(3)} で${okT?'合格':'不合格'}`;
 v.innerHTML=(tm?lT:lS)+`<span>同じ穴をもう一方で指示すると → ${tm?lS:lT}</span>`;
 $('#tdxo').textContent=sg(dx)+' mm';$('#tdyo').textContent=sg(dy)+' mm'};
-const tset=m=>{tm=m;document.querySelectorAll('#tmode button').forEach((b,i)=>b.setAttribute('aria-pressed',i==m));$('#ttx').textContent=m?'40 と 25 を枠で囲んだ TED にすると、この2つは公差のない「真位置」を表します。ずれの許し方は記入枠の φ0.28 だけで決まり、公差域は真位置を中心にした円になります。どの向きにずれても、中心から 0.14 mm までは合格です。':'40±0.1 と 25±0.1 のように ± 寸法で位置を決めると、左右と上下を別々に判定するので、公差域は四角になります。真横には 0.1 mm しかずれられないのに、斜めの角の向きには 0.14 mm までずれても合格になります。'};
+const tset=m=>{tm=m;document.querySelectorAll('#tmode button').forEach((b,i)=>b.setAttribute('aria-pressed',i==m));$('#ttx').textContent=m?'40 と 25 を枠で囲んだ TED にすると、この2つは公差のない「真位置」を表します。ずれの許し方は記入枠の φ0.2 だけで決まり、公差域は真位置を中心にした円になります。どの向きにずれても、中心から 0.1 mm までが合格です。':'40±0.1 と 25±0.1 のように ± 寸法で位置を決めると、左右と上下を別々に判定するので、公差域は四角になります。真横には 0.1 mm しかずれられないのに、斜めの角の向きには 0.14 mm までずれても合格になります。'};
 $('#tmode').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tset(+b.dataset.m);tdraw()}});
 tx.addEventListener('input',tdraw);ty.addEventListener('input',tdraw);
 {let dr=0;const mv=e=>{const p=tsv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(tsv.getScreenCTM().inverse());const r=v=>Math.max(-.15,Math.min(.15,Math.round(v/.005)*.005));tx.value=r((q.x-ZX)/ZK);ty.value=r((ZY-q.y)/ZK);tdraw()};
