@@ -224,3 +224,6 @@ nav.gnav .gtabs a[aria-current=page]{border-bottom-color:#fff}
 .cfb{justify-self:start;min-height:48px;padding:0 32px;border:0;border-radius:99px;background:var(--feat);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
 .cfb:disabled{opacity:.45;cursor:not-allowed}
 .cfs{margin:0;font-weight:700}.cfs:empty{display:none}.cfs.ok{color:var(--feat)}.cfs.ng{color:var(--zone)}
+
+/* 記入枠の欄（span）の余白と区切り線が、Ⓜ の丸（span.mm）にもかかって横長になるのを防ぐ */
+.bigframe span.mm,.frame span.mm{display:inline-flex;padding:0;border:.09em solid currentColor;border-radius:50%;width:1.1em;height:1.1em;margin:0 .06em 0 .2em}
