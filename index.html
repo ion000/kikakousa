@@ -22,7 +22,7 @@
 <header class="band"><div class="in">
 <h1>幾何公差ビジュアル図鑑</h1>
 <p>14種類の幾何公差を、図面のように描いて動かせるようにしました。赤い「公差域」の中に、青い「実際の形」が収まっていれば合格です。</p>
-<nav class="toc" aria-label="このページの目次"><span class="tl">このページの内容</span><div class="scroll"><a href="#lab">14種類を試す</a><a href="#frame">記入枠の読み方</a><a href="#datum">データム</a><a href="#size">寸法公差との違い</a><a href="#ted">TED</a><a href="#mmc">最大実体公差方式</a><a href="#list">一覧表</a></div></nav>
+<nav class="toc" aria-label="このページの目次"><span class="tl">このページの内容</span><div class="scroll"><a href="#lab">14種類を試す</a><a href="#frame">記入枠の読み方</a><a href="#datum">データム</a><a href="#size">寸法公差との違い</a><a href="#ted">TED</a><a href="#combo">公差の組み合わせ</a><a href="#mmc">最大実体公差方式</a><a href="#list">一覧表</a></div></nav>
 </div></header>
 
 <section class="band" id="lab"><div class="in lab">
@@ -124,7 +124,34 @@
 </div>
 </div></section>
 
-<section class="band alt" id="mmc"><div class="in">
+<section class="band alt" id="combo"><div class="in">
+<h2>1つの面に、公差を重ねて指示する</h2>
+<p style="max-width:46em;margin-top:0">1つの面に、位置・向き・形の公差を重ねて指示することがあります。外側の大きな公差で位置をおおまかに決め、内側の小さな公差で向きや形だけを厳しくする考え方です。上面の高さ・傾き・凸凹を動かして、3つの公差の合否がどう変わるかを見てください。</p>
+<div class="dgrid">
+<div class="sheet"><svg id="csv2" class="d2" viewBox="0 0 520 360" role="img" aria-label="1つの面に面の輪郭度・平行度・平面度を重ねて指示した図と、それぞれの公差域"></svg>
+<div class="legend"><span><i style="background:var(--zt);border:1.5px dashed var(--zone)"></i>面の輪郭度 0.2（位置）</span><span><i style="border:1.5px dashed var(--ink);height:10px"></i>平行度 0.1（向き）</span><span><i style="border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);height:8px"></i>平面度 0.04（形）</span><span><i style="background:var(--feat);height:4px"></i>実際の上面</span><span>ずれは約 500 倍に拡大</span></div></div>
+<div>
+<label for="cof" style="display:block;font-weight:500">高さのずれ <output id="cofo" style="float:right;font-weight:700"></output></label>
+<input type="range" id="cof" min="-0.1" max="0.1" step="0.005" value="0.03">
+<label for="ctl" style="display:block;font-weight:500">傾き（両端の高さの差） <output id="ctlo" style="float:right;font-weight:700"></output></label>
+<input type="range" id="ctl" min="0" max="0.12" step="0.005" value="0.05">
+<label for="cwv" style="display:block;font-weight:500">凸凹の大きさ <output id="cwvo" style="float:right;font-weight:700"></output></label>
+<input type="range" id="cwv" min="0" max="0.06" step="0.005" value="0.02">
+<div class="pre" id="cpre"><button type="button" data-p="0.03,0.05,0.02">すべて合格</button><button type="button" data-p="0.09,0.02,0.02">高さがずれた</button><button type="button" data-p="0,0.12,0.02">傾いた</button><button type="button" data-p="0,0.02,0.05">凸凹が大きい</button></div>
+<div class="crs" id="crs" aria-live="polite"></div>
+</div>
+</div>
+<div class="mlist2">
+<div><b>外側から順に、小さくする</b>位置（面の輪郭度 0.2）＞向き（平行度 0.1）＞形（平面度 0.04）の順に、内側の公差ほど小さくします。外側の公差で位置を決め、内側の公差で向きや形だけを厳しくします。</div>
+<div><b>外側の公差は、内側も含む</b>面の輪郭度 0.2 に収まれば、傾きも凸凹も 0.2 以内です。平行度 0.1 に収まれば、凸凹も 0.1 以内です。そのため、平面度を平行度より大きくしても意味がありません。</div>
+<div><b>記入枠は上下に重ねる</b>同じ面への指示は、記入枠を上下に積み重ね、矢印を1本にまとめます。どの面への指示なのかが、ひと目で分かります。</div>
+<div><b>穴でも同じように重ねられる</b>穴の位置度 φ0.2（A B C）に直角度 φ0.05（A）を重ねると、穴の位置はそのままに、傾きだけを厳しくできます。軸受を入れる穴などで使います。</div>
+<div><b>必要な所だけに足す</b>公差を重ねるほど、加工と検査の手間が増えます。シール面、しゅう動面、取付け面など、機能が求める所だけに重ねます。</div>
+<div><b>部品の例で見る</b>実際の部品では、いくつもの公差を組み合わせて使います。<a href="parts/index.html">部品で見る図面例 →</a></div>
+</div>
+</div></section>
+
+<section class="band" id="mmc"><div class="in">
 <h2>Ⓜ が付くと、穴が大きいほど位置ずれを許せる</h2>
 <div class="two" style="align-items:start">
 <div>
@@ -176,7 +203,7 @@
 </div>
 </div></section>
 
-<section class="band" id="list"><div class="in">
+<section class="band alt" id="list"><div class="in">
 <h2>14種類の一覧</h2>
 <div class="scroll"><table class="stack"><thead><tr><th>分類</th><th>記号</th><th>名称</th><th>データム</th><th>公差域</th></tr></thead><tbody id="tb"></tbody></table></div>
 </div></section>

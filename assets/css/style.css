@@ -202,3 +202,11 @@ nav.gnav .gtabs a[aria-current=page]{border-bottom-color:#fff}
 .cklist{display:grid;gap:8px;padding-left:1.6em;margin:12px 0 0;max-width:46em}
 .cklist a{color:inherit;text-underline-offset:3px}
 @media(max-width:600px){.mpair{grid-template-columns:minmax(0,1fr);gap:24px}}
+
+/* 公差の組み合わせ */
+.crs{display:grid;gap:6px;margin-top:14px}
+.cr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;font-weight:700;font-variant-numeric:tabular-nums}
+.cr .frame{font-size:15px}.cr .frame .sym{width:20px;height:20px}.cr .frame span{padding:2px 8px}
+.cr small{font-weight:500;font-size:13px}
+.cr.ok{background:color-mix(in srgb,var(--feat) 14%,var(--bg));color:var(--feat)}.cr.ng{background:var(--zone);color:#fff}
+.cr.ng .frame{color:var(--ink)}

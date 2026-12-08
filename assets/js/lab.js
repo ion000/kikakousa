@@ -303,3 +303,31 @@ tsv.addEventListener('pointerdown',e=>{const p=tsv.createSVGPoint();p.x=e.client
 tsv.addEventListener('pointermove',e=>{if(dr)mv(e)});tsv.addEventListener('pointerup',()=>dr=0);tsv.addEventListener('pointercancel',()=>dr=0)}
 tset(1);tdraw();
 }
+
+/* ---------- 公差の組み合わせ: 面の輪郭度・平行度・平面度を1つの面に重ねる ---------- */
+{
+const sv2=$('#csv2'),of=$('#cof'),tl=$('#ctl'),wv=$('#cwv');
+const X0=40,X1=420,Y0=195,YB=300,K=480,NS=120,TP=.2,TA=.1,TF=.04;
+const wr=u=>Math.sin(T*1.4*u+.3)*.6+Math.sin(T*3.6*u+1.2)*.4;let wlo=1e9,whi=-1e9;for(let i=0;i<=NS;i++){const v=wr(i/NS);wlo=Math.min(wlo,v);whi=Math.max(whi,v)}
+const w=u=>(wr(u)-(wlo+whi)/2)/(whi-wlo);
+const mm2=v=>(v>0?'+':v<0?'−':'±')+Math.abs(v).toFixed(3)+' mm';
+const cdraw=()=>{const o=+of.value,t=+tl.value,a=+wv.value,U=[],D=[];for(let i=0;i<=NS;i++){const u=i/NS;U.push(u);D.push(o+t*(u-.5)+a*w(u))}
+const mx=Math.max(...D),mn=Math.min(...D),vP=2*Math.max(Math.abs(mx),Math.abs(mn)),vA=mx-mn;
+let vF=1e9,bs=0,bc=0;for(let k=-300;k<=300;k++){const s=k/1000;let h=-1e9,l=1e9;for(let i=0;i<=NS;i++){const r=D[i]-s*(U[i]-.5);h=Math.max(h,r);l=Math.min(l,r)}if(h-l<vF){vF=h-l;bs=s;bc=(h+l)/2}}
+const px=u=>X0+(X1-X0)*u,py=d=>Y0-d*K,pts=U.map((u,i)=>[px(u),py(D[i])]);
+let s=`<path d="${P([[X0,YB],[X1,YB],...pts.slice().reverse()])}Z" class="p"/>`;
+s+=`<path class="z" d="M${X0-24},${f(py(TP/2))}H${X1+24}V${f(py(-TP/2))}H${X0-24}Z"/>`;
+const am=(mx+mn)/2;s+=`<path d="M${X0-12},${f(py(am+TA/2))}H${X1+12}V${f(py(am-TA/2))}H${X0-12}Z" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="5 3"/>`;
+const fl=(e)=>`M${X0-3},${f(py(bc+bs*(-.5)+e))}L${X1+3},${f(py(bc+bs*.5+e))}`;s+=`<path d="${fl(TF/2)}${fl(-TF/2)}" stroke="var(--ink)" stroke-width="1.6" fill="none"/>`;
+s+=`<path class="a" d="${P(pts)}"/>`+OUT(pts,D.map(d=>Math.abs(d)-TP/2));
+/* 図面の指示 */
+s+=fcf(300,10,'sprof','0.2',['A'])+fcf(300,34,'para','0.1',['A'])+fcf(300,58,'flat','0.04',[])+lead([350,82],[350,py(D[Math.round(NS*(350-X0)/(X1-X0))])]);
+s+=ex2(X1+4,Y0,500,Y0)+ex2(X1+4,YB,500,YB)+dV(494,Y0,YB,'20',1)+dat(220,YB,0,'A');
+sv2.innerHTML=s;
+const row=(id,v,ds,val,lim)=>{const ok=val<=lim+1e-9;return`<div class="cr ${ok?'ok':'ng'}"><span class="frame">${sv(id)}<span>${v}</span>${ds.map(d=>`<span>${d}</span>`).join('')}</span><span>${val.toFixed(3)} mm<small>　公差 ${lim}</small></span><span>${ok?'合格':'不合格'}</span></div>`};
+$('#crs').innerHTML=row('sprof','0.2',['A'],vP,TP)+row('para','0.1',['A'],vA,TA)+row('flat','0.04',[],vF,TF);
+$('#cofo').textContent=mm2(o);$('#ctlo').textContent=t.toFixed(3)+' mm';$('#cwvo').textContent=a.toFixed(3)+' mm'};
+[of,tl,wv].forEach(e=>e.addEventListener('input',cdraw));
+$('#cpre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.p.split(',');of.value=v[0];tl.value=v[1];wv.value=v[2];cdraw()});
+cdraw();
+}
