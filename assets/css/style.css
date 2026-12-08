@@ -5,7 +5,7 @@
    COLOUR paper white, drawing ink, strong blue for the real part, vermilion for tolerance zones
    TYPE Zen Kaku Gothic New 900 titles + 400/500 text
    LAYOUT laptop: symbol rack left, drawing right; phone: title, drawing, controls, scrolling rack above */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1215);--ink:light-dark(#15181c,#e7eaee);--mute:light-dark(#5a626c,#9aa3ad);--rule:light-dark(#d5d9de,#2c333b);--part:light-dark(#e9ecf0,#232a32);--feat:light-dark(#1450d8,#6e9bff);--zone:light-dark(#e2401c,#ff6c47);--zt:color-mix(in srgb,var(--zone) 20%,transparent);--band:light-dark(#1450d8,#0c2e7a);--soft:light-dark(#f3f5f8,#161b21)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1215);--ink:light-dark(#15181c,#e7eaee);--mute:light-dark(#5a626c,#9aa3ad);--rule:light-dark(#d5d9de,#2c333b);--part:light-dark(#e9ecf0,#232a32);--feat:light-dark(#1450d8,#6e9bff);--zone:light-dark(#e2401c,#ff6c47);--zt:color-mix(in srgb,var(--zone) 20%,transparent);--band:light-dark(#1450d8,#0c2e7a);--soft:light-dark(#f3f5f8,#161b21);--c2:light-dark(#0b8f80,#3fd1bf);--c3:light-dark(#8a3ffc,#b98cff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -205,8 +205,6 @@ nav.gnav .gtabs a[aria-current=page]{border-bottom-color:#fff}
 
 /* 公差の組み合わせ */
 .crs{display:grid;gap:6px;margin-top:14px}
-.cr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;font-weight:700;font-variant-numeric:tabular-nums}
-.cr .frame{font-size:15px}.cr .frame .sym{width:20px;height:20px}.cr .frame span{padding:2px 8px}
-.cr small{font-weight:500;font-size:13px}
-.cr.ok{background:color-mix(in srgb,var(--feat) 14%,var(--bg));color:var(--feat)}.cr.ng{background:var(--zone);color:#fff}
-.cr.ng .frame{color:var(--ink)}
+.cr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;font-weight:700;font-variant-numeric:tabular-nums;background:var(--bg);border:1px solid var(--rule);border-left:8px solid var(--cc)}
+.cr .frame{font-size:15px;background:color-mix(in srgb,var(--cc) 16%,var(--bg))}.cr .frame .sym{width:20px;height:20px}.cr .frame span{padding:2px 8px}
+.cr small{font-weight:500;font-size:13px;color:var(--mute)}
