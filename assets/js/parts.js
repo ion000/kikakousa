@@ -115,7 +115,7 @@ h+=`<path class="ln" style="stroke-width:.8" d="M${f(a[0])},${f(a[1])}L${f(a[0]+
 sv3.setAttribute('viewBox',`0 0 ${W} ${H}`);sv3.innerHTML=h};
 const pdraw=()=>{const pt=PT[pcur];$('#p2').setAttribute('viewBox',pt.vb);$('#p2').innerHTML=pt.d2(psel);$('#plead').textContent=pt.lead;
 document.querySelectorAll('#ptab button').forEach((b,i)=>b.setAttribute('aria-pressed',i==pcur));
-$('#pcl').innerHTML=pt.calls.map((c,i)=>`<li><button type="button" class="cl" data-i="${i}" aria-pressed="${i==psel}"><span class="cn">${i+1}</span><span><b>${c.t}</b><span class="frame sm"><span>${sv(c.id)}</span><span>${c.v}</span>${c.ds.map(d=>`<span>${d}</span>`).join('')}</span><span class="cx">${c.x}</span></span></button></li>`).join('');rP()};
+$('#pcl').innerHTML=pt.calls.map((c,i)=>`<li><button type="button" class="cl" data-i="${i}" aria-pressed="${i==psel}"><span class="cn">${i+1}</span><span><b>${c.t}</b><span class="frame sm"><span>${sv(c.id)}</span><span>${c.v}</span>${c.ds.map(d=>`<span>${d}</span>`).join('')}</span><span class="cx">${c.x}</span></span></button>${/Ⓜ/.test(c.v+c.t+c.x)?'<a class="cl-mm" href="../mmc/index.html">最大実体公差方式（Ⓜ）について →</a>':''}</li>`).join('');rP()};
 $('#ptab').innerHTML=PT.map((p,i)=>`<button type="button" data-i="${i}">${p.nm}</button>`).join('');
 $('#ptab').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pcur=+b.dataset.i;psel=0;pdraw()});
 $('#pcl').addEventListener('click',e=>{const b=e.target.closest('.cl');if(!b)return;psel=+b.dataset.i;pdraw()});
