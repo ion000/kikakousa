@@ -82,12 +82,13 @@ const r=(x0,x1,R)=>`<path class="p" d="M${f(x0)},${f(y-R)}H${f(x1)}V${f(y+R)}H${
 return r(W*.05,W*.2,Rj)+r(W*.8,W*.95,Rj)+r(W*.2,xa,Rj*.7)+r(xb,W*.8,Rj*.7)+`<path class="p" d="${P(t.concat(b.slice().reverse()))}Z"/><path class="z" d="${band(ct,z)}"/><path class="z" d="${band(cb,z)}"/><path class="a" d="${P(t)}"/><path class="a" d="${P(b)}"/>${oc(ct,u=>d*w1(u),z)+oc(cb,u=>-d*w2(u),z)}<path class="c" d="M${f(W*.03)},${f(y)}H${f(W*.97)}"/>
 <path class="ln" style="stroke-width:2" d="M${f(gx)},${f(gy)}V${f(dy+dr)}"/><circle class="db" cx="${f(gx)}" cy="${f(dy)}" r="${f(dr)}"/><path class="ln" d="M${f(xa)},${f(dy+dr+12)}H${f(xb)}"/><path class="ar" d="M${f(xa)},${f(dy+dr+12)}l8,-4v8zM${f(xb)},${f(dy+dr+12)}l-8,-4v8z"/>`+dat(W*.125,y+Rj,0,'A')+dat(W*.875,y+Rj,0,'B')+lb(W/2,y+Rm+38,'回しながらゲージを左右に動かす','','middle')}
 };
-let cur='straight';try{cur=localStorage.getItem('gdt-cur')||cur}catch(e){}
+/* 公差ごとのページ（tol/<id>/）では body の data-tol で表示する公差を決める。図鑑トップでは前に選んだものを覚えておく */
+const FIX=document.body.dataset.tol;let cur=FIX||'straight';if(!FIX){try{cur=localStorage.getItem('gdt-cur')||cur}catch(e){}}
 if(!C.find(c=>c.id==cur))cur='straight';
 const groups=[...new Set(C.map(c=>c.cat))];
-$('#pick').innerHTML=groups.map(g=>`<div class="grp"><h3>${g}</h3><div class="bs">${C.filter(c=>c.cat==g).map(c=>`<button type="button" class="k" id="k-${c.id}" data-id="${c.id}" aria-pressed="false">${sv(c.id)}${c.nm}</button>`).join('')}</div></div>`).join('');
-$('#bfs').innerHTML=sv('pos');
-$('#tb').innerHTML=C.map(c=>`<tr><td data-l="分類">${c.cat}</td><td data-l="記号">${sv(c.id)}</td><td data-l="名称"><b>${c.nm}</b></td><td data-l="データム">${c.ds}</td><td data-l="公差域">${c.zs}</td></tr>`).join('');
+if($('#pick'))$('#pick').innerHTML=groups.map(g=>`<div class="grp"><h3>${g}</h3><div class="bs">${C.filter(c=>c.cat==g).map(c=>`<button type="button" class="k" id="k-${c.id}" data-id="${c.id}" aria-pressed="false">${sv(c.id)}${c.nm}</button>`).join('')}</div></div>`).join('');
+if($('#bfs'))$('#bfs').innerHTML=sv('pos');
+if($('#tb'))$('#tb').innerHTML=C.map(c=>`<tr><td data-l="分類">${c.cat}</td><td data-l="記号">${sv(c.id)}</td><td data-l="名称"><b><a href="tol/${c.id}/index.html">${c.nm}</a></b></td><td data-l="データム">${c.ds}</td><td data-l="公差域">${c.zs}</td></tr>`).join('');
 const s=$('#sv'),fig=$('#fig'),tt=$('#tt'),ee=$('#ee');
 const draw2=()=>{const W=fig.clientWidth,H=fig.clientHeight,k=Math.min(500,H*1.2),t=+tt.value,e=+ee.value;s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=D[cur](W,H,t*k,e*k,t,k);
 if(cur!='flat'&&cur!='sprof'&&s.querySelector('.o,.o2')){const ns='http://www.w3.org/2000/svg',m=document.createElementNS(ns,'mask'),r=document.createElementNS(ns,'rect');m.id='mz';m.setAttribute('maskUnits','userSpaceOnUse');for(const [a,v] of [['x',0],['y',0],['width',W],['height',H]]){m.setAttribute(a,v);r.setAttribute(a,v)}r.setAttribute('fill','#fff');m.append(r);s.querySelectorAll('.z').forEach(z=>{const c=z.cloneNode();c.removeAttribute('class');c.removeAttribute('style');c.setAttribute('fill','#000');m.append(c)});s.prepend(m);s.querySelectorAll('.o,.o2').forEach(o=>o.setAttribute('mask','url(#mz)'))}};
@@ -239,7 +240,7 @@ for(const d of mc.da){const a=Pj(d.p),x=d.at[0]*W,y=d.at[1]*H,b=near(a,x,y,26,26
 s+=`<path class="ld" d="M${f(b[0])},${f(b[1])}L${f(a[0])},${f(a[1])}"/><path class="ar" d="M${f(a[0]+px)},${f(a[1]+py)}L${f(a[0]-px)},${f(a[1]-py)}L${f(a[0]+12*Math.cos(g))},${f(a[1]+12*Math.sin(g))}Z"/><rect class="db" x="${f(x)}" y="${f(y)}" width="26" height="26"/><text x="${f(x+13)}" y="${f(y+19)}" text-anchor="middle" class="tb">${d.L}</text>`}
 for(const q of mc.fr){const a=Pj(q.p),x=Math.min(q.at[0]*W,W-fw(q.v,q.ds)-6),y=q.at[1]*H,b=near(a,x,y,fw(q.v,q.ds),24);s+=lead(b,a)+fcf(x,y,q.id,q.v,q.ds)}
 sv3.setAttribute('viewBox',`0 0 ${W} ${H}`);sv3.innerHTML=s};
-const dwg=()=>{$('#d2').innerHTML=D2[cur]();$('#dn').textContent=NT[cur];mk='';r3()};
+const dwg=()=>{$('#d2').innerHTML=D2[cur]();if($('#dn'))$('#dn').textContent=NT[cur];mk='';r3()};
 {const bx=$('#f3');let dr=null;bx.addEventListener('pointerdown',e=>{dr=[e.clientX,e.clientY];bx.setPointerCapture(e.pointerId)});bx.addEventListener('pointermove',e=>{if(!dr)return;vy+=(e.clientX-dr[0])*.01;vp=Math.max(.05,Math.min(1.25,vp+(e.clientY-dr[1])*.01));dr=[e.clientX,e.clientY];r3()});bx.addEventListener('pointerup',()=>dr=null);bx.addEventListener('pointercancel',()=>dr=null);bx.addEventListener('dblclick',()=>{mk='';r3()});const ro3=new ResizeObserver(r3);ro3.observe(bx)}
 
 const panel=()=>{const c=C.find(x=>x.id==cur),t=+tt.value,e=+ee.value,ok=e<=t+1e-9;
@@ -248,8 +249,9 @@ $('#cat').textContent=c.cat+(c.dat.length?'（データムあり）':'（デー�
 $('#fr').innerHTML=`<span>${sv(c.id)}</span><span>${c.phi?'φ':''}${t.toFixed(2)}</span>`+c.dat.map(x=>`<span>${x}</span>`).join('');
 $('#to').textContent=t.toFixed(2)+' mm';$('#eo').textContent=e.toFixed(3)+' mm';$('#el').firstChild.nodeValue=c.err+' ';
 const v=$('#ver');v.className='ver '+(ok?'ok':'ng');v.innerHTML=(ok?'合格：公差域の中に収まっている':'不合格：公差域からはみ出している')+`<span>誤差 ${e.toFixed(3)} ${ok?'≤':'>'} 公差 ${t.toFixed(2)} mm</span>`;
-$('#ex').innerHTML=[['規制するもの',c.what],['公差域',c.zone],['データム',c.ds],['よく使う場所',c.use],['ポイント',c.tip]].map(r=>`<div><h4>${r[0]}</h4><p>${r[1]}</p></div>`).join('');draw();dwg()};
-$('#pick').addEventListener('click',ev=>{const b=ev.target.closest('.k');if(!b)return;cur=b.dataset.id;try{localStorage.setItem('gdt-cur',cur)}catch(e){}panel()});
+if($('#ex'))$('#ex').innerHTML=[['規制するもの',c.what],['公差域',c.zone],['データム',c.ds],['よく使う場所',c.use],['ポイント',c.tip]].map(r=>`<div><h4>${r[0]}</h4><p>${r[1]}</p></div>`).join('');
+if($('#more')){$('#more').href='tol/'+c.id+'/index.html';$('#more').textContent=c.nm+'のくわしい説明を見る →'}draw();dwg()};
+if($('#pick'))$('#pick').addEventListener('click',ev=>{const b=ev.target.closest('.k');if(!b)return;cur=b.dataset.id;try{localStorage.setItem('gdt-cur',cur)}catch(e){}panel()});
 tt.addEventListener('input',panel);ee.addEventListener('input',panel);
 $('#pOk').addEventListener('click',()=>{tt.value=.1;ee.value=.06;panel()});
 $('#pNg').addEventListener('click',()=>{tt.value=.06;ee.value=.12;panel()});
@@ -261,7 +263,7 @@ setMode(mode);panel();requestAnimationFrame(loop);
 
 
 /* ---------- TED: ±寸法と位置度の公差域の比較 ---------- */
-{
+if(document.getElementById('tsv')){
 const tsv=$('#tsv'),tx=$('#tdx'),ty=$('#tdy');let tm=1;
 const ZX=425,ZY=150,ZH=90,ZK=420,TV=.2;
 const sg=v=>(v>0?'+':v<0?'−':'±')+Math.abs(v).toFixed(3);
@@ -295,7 +297,7 @@ tset(1);tdraw();
 }
 
 /* ---------- 公差の組み合わせ: 面の輪郭度・平行度・平面度を1つの面に重ねる ---------- */
-{
+if(document.getElementById('csv2')){
 const sv2=$('#csv2'),of=$('#cof'),tl=$('#ctl'),wv=$('#cwv');
 const X0=40,X1=420,Y0=195,YB=300,K=480,NS=120,TP=.2,TA=.1,TF=.04;
 const wr=u=>Math.sin(T*1.4*u+.3)*.6+Math.sin(T*3.6*u+1.2)*.4;let wlo=1e9,whi=-1e9;for(let i=0;i<=NS;i++){const v=wr(i/NS);wlo=Math.min(wlo,v);whi=Math.max(whi,v)}

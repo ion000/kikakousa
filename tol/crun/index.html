@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!-- 古い URL（ion000.github.io/kikakousa/）で開かれたら、同じページの vizmock.com へ移す -->
+<script>if(location.hostname.endsWith('github.io'))location.replace('https://vizmock.com'+location.pathname+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>円周振れとは｜記号・公差域・図面の指示例｜幾何公差ビジュアル図鑑</title>
+<meta name="description" content="円周振れ（振れ公差）は、回したときの、断面ごとの「ぶれ」を決める幾何公差です。公差域は各断面での読みの差。記号、データム、図面での指示例、よく使う場所を、動かせる図で解説します。">
+<link rel="canonical" href="https://vizmock.com/kikakousa/tol/crun/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="円周振れとは｜記号・公差域・図面の指示例｜幾何公差ビジュアル図鑑">
+<meta property="og:description" content="円周振れ（振れ公差）は、回したときの、断面ごとの「ぶれ」を決める幾何公差です。公差域は各断面での読みの差。記号、データム、図面での指示例、よく使う場所を、動かせる図で解説します。">
+<meta property="og:url" content="https://vizmock.com/kikakousa/tol/crun/">
+<meta property="og:image" content="https://vizmock.com/kikakousa/assets/img/og/tol-crun.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"vizmock","item":"https://vizmock.com/"},{"@type":"ListItem","position":2,"name":"幾何公差ビジュアル図鑑","item":"https://vizmock.com/kikakousa/"},{"@type":"ListItem","position":3,"name":"円周振れ","item":"https://vizmock.com/kikakousa/tol/crun/"}]}</script>
+</head>
+<body data-tol="crun">
+<nav class="gnav" aria-label="サイト内のページ"><div class="in"><a class="gbrand" href="../../index.html">幾何公差ビジュアル図鑑</a><div class="gtabs scroll"><a href="../../index.html">図鑑トップ</a><a href="../../datum/index.html">なぜデータム？</a><a href="../../mmc/index.html">最大実体公差</a><a href="../../parts/index.html">部品で見る図面例</a><a href="../../mistakes/index.html">間違えやすい例</a></div></div></nav>
+<header class="band"><div class="in">
+<nav class="crumb" aria-label="現在の場所"><a href="../../../index.html">vizmock</a><span>›</span><a href="../../index.html">幾何公差ビジュアル図鑑</a><span>›</span><span>円周振れ</span></nav>
+<h1>円周振れとは</h1>
+<p>振れ公差（データム：要）。回したときの、断面ごとの「ぶれ」。偏心と真円度の誤差が合わさって現れます。</p>
+<div class="tol-hf"><div class="bigframe" aria-label="円周振れの記入枠の例"><span><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20L17 7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 4L11 7L17 13Z" fill="currentColor"/></svg></span><span>t</span><span>A-B</span></div></div>
+</div></header>
+<main>
+<section class="band" id="lab"><div class="in">
+<div class="head"><div><small id="cat"></small><h2 id="nm"></h2></div><div class="frame" id="fr" aria-label="公差記入枠"></div></div>
+<div class="vt"><div class="seg" role="group" aria-label="表示の切り替え"><button type="button" id="m2" aria-pressed="false">2D 断面</button><button type="button" id="m3" aria-pressed="true">3D</button></div><div class="seg" id="vw" role="group" aria-label="視点"><button type="button" data-v="iso">斜め</button><button type="button" data-v="fr">正面</button><button type="button" data-v="sd">側面</button><button type="button" data-v="tp">上面</button></div><div class="seg" id="zm" role="group" aria-label="拡大縮小"><button type="button" id="zo" aria-label="縮小">−</button><button type="button" id="zi" aria-label="拡大">＋</button></div><span id="vh">ドラッグで回転、ホイール・ピンチで拡大、Shift＋ドラッグ・2本指で移動、ダブルクリックで元に戻す</span></div>
+<div class="sheet"><div class="fig" id="fig"><svg id="sv" role="img" aria-label="公差域と実際の形体の図"></svg></div>
+<div class="legend"><span><i style="background:var(--zt);border:1.5px dashed var(--zone)"></i>公差域（ここに収まればOK）</span><span><i style="background:var(--feat);height:4px"></i>実際の形体</span><span><i style="border-top:1.5px dashed var(--ink);height:0"></i>理想の形・データム</span><span><i style="background:#ffc400;opacity:.6;height:7px"></i>はみ出した部分</span><span>誤差は約500倍に拡大</span></div></div>
+<div class="ctl">
+<div><label for="tt">公差値 t <output id="to"></output></label><input type="range" id="tt" min="0.02" max="0.2" step="0.01" value="0.1"></div>
+<div><label for="ee" id="el">実際の誤差 <output id="eo"></output></label><input type="range" id="ee" min="0" max="0.2" step="0.005" value="0.06"></div>
+<div class="ver" id="ver" aria-live="polite"></div>
+</div>
+<div class="pre"><button type="button" id="pOk">合格の例</button><button type="button" id="pNg">不合格の例</button></div>
+<h3 class="dh">図面での指示例</h3>
+<div class="dwg"><figure class="sheet"><svg id="d2" viewBox="0 0 400 260" role="img" aria-label="図面の指示例"></svg><figcaption>図面（2D）</figcaption></figure><figure class="sheet"><div class="fig" id="f3"><svg id="d3" role="img" aria-label="3Dモデルの指示例"></svg></div><figcaption>3Dモデル（ドラッグで回転）</figcaption></figure></div>
+</div></section>
+
+<section class="band alt" id="about"><div class="in">
+<h2>円周振れの基本</h2>
+<dl class="tol-dl">
+<div><dt>規制するもの</dt><dd>回したときの、断面ごとの「ぶれ」。偏心と真円度の誤差が合わさって現れます。</dd></div>
+<div><dt>公差域</dt><dd>データム軸線まわりに1回転させたとき、測定する各断面でのダイヤルゲージの読みの最大差が t 以内。</dd></div>
+<div><dt>データム</dt><dd>要</dd></div>
+<div><dt>測る値</dt><dd>1回転中の読みの最大差</dd></div>
+<div><dt>よく使う場所</dt><dd>プーリ、ギヤの外周、回転軸のはめあい部。</dd></div>
+<div><dt>ポイント</dt><dd>測定方法そのものが定義になっているので、現場で検査しやすい公差です。</dd></div>
+</dl>
+<h3 class="dh">図面での指示のしかた</h3>
+<p style="max-width:46em;margin:0">2か所の軸受部をデータム A・B とし、2つでつくる共通の軸線を「A-B」と書きます。</p>
+</div></section>
+
+<section class="band" id="related"><div class="in">
+<h2>似た公差との違い</h2>
+<ul class="tol-rel"><li><a href="../trun/index.html"><b>全振れ</b></a><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21H21M4 18L12 9M11 18L19 9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14 7L8 9L12 13ZM21 7L15 9L19 13Z" fill="currentColor"/></svg><span>全振れは、ゲージを軸方向にも動かして表面全体を見ます。円周振れは断面ごとです。</span></li><li><a href="../round/index.html"><b>真円度</b></a><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><path d="M4,12a8,8 0 1,0 16,0a8,8 0 1,0 -16,0" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>真円度はデータムを使わず、断面の丸さだけを見ます。</span></li></ul>
+<h3 class="dh">14種類の幾何公差</h3>
+<nav class="tol-all" aria-label="14種類の幾何公差"><a href="../straight/index.html"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H22" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>真直度</a><a href="../flat/index.html"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7H22L17 17H2Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>平面度</a><a href="../round/index.html"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><path d="M4,12a8,8 0 1,0 16,0a8,8 0 1,0 -16,0" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>真円度</a><a href="../cyl/index.html"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5,12a5.5,5.5 0 1,0 11,0a5.5,5.5 0 1,0 -11,0M3 21L11 3M13 21L21 3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>円筒度</a><a href="../lprof/index.html"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17A9 9 0 0 1 21 17" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>線の輪郭度</a><a href="../sprof/index.html"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17A9 9 0 0 1 21 17Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>面の輪郭度</a><a href="../para/index.html"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20L12 4M12 20L19 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>平行度</a><a href="../perp/index.html"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3V20M3 20H21" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>直角度</a><a href="../angle/index.html"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20H21M3 20L19 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>傾斜度</a><a href="../pos/index.html"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><path d="M6,12a6,6 0 1,0 12,0a6,6 0 1,0 -12,0M12 2V22M2 12H22" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>位置度</a><a href="../coax/index.html"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><path d="M3,12a9,9 0 1,0 18,0a9,9 0 1,0 -18,0M7.5,12a4.5,4.5 0 1,0 9,0a4.5,4.5 0 1,0 -9,0" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>同軸度</a><a href="../sym/index.html"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H22M6 7H18M6 17H18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>対称度</a><a href="../crun/index.html" aria-current="page"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20L17 7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 4L11 7L17 13Z" fill="currentColor"/></svg>円周振れ</a><a href="../trun/index.html"><svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21H21M4 18L12 9M11 18L19 9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14 7L8 9L12 13ZM21 7L15 9L19 13Z" fill="currentColor"/></svg>全振れ</a></nav>
+<p class="tol-pn"><a href="../sym/index.html">← 対称度</a><a href="../../index.html#list">一覧表へ</a><a href="../trun/index.html">全振れ →</a></p>
+</div></section>
+</main>
+<footer class="band"><div class="in">JIS B 0021（ISO 1101）の考え方に沿った学習用の解説です。図の誤差は見やすいように大きく拡大しており、評価方法は簡略化しています。実務では最新の規格と社内基準を確認してください。<p style="margin:10px 0 0"><a href="../../contact/index.html">お問い合わせ</a>　<a href="../../../profile/index.html">プロフィール</a></p><p style="margin:10px 0 0">© 2026 Kazuki Suzawa. All rights reserved. 本サイトの文章・図・プログラムの無断転載・複製を禁じます。</p></div></footer>
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/lab.js"></script>
+</body>
+</html>

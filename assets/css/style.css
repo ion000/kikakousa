@@ -230,3 +230,25 @@ nav.gnav .gtabs a[aria-current=page]{border-bottom-color:#fff}
 
 /* 部品の説明で Ⓜ が出てくる項目の、最大実体公差のページへのリンク（ボタンの外に置く） */
 .cl-mm{display:inline-block;margin:6px 0 0 52px;font-size:14px;font-weight:700;color:var(--feat)}
+
+/* 公差ごとのページ（tol/<id>/） */
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;margin:0 0 10px;opacity:.9}
+.crumb a{color:#fff}
+.tol-hf{margin-top:16px}.tol-hf .bigframe{background:#fff;color:#15181c;border-color:#fff}.tol-hf .bigframe span{border-color:#15181c}
+.tol-dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(20em,100%),1fr));gap:16px;margin:0}
+.tol-dl>div{border-top:3px solid var(--zone);padding-top:8px}
+.tol-dl dt{font-weight:700}.tol-dl dd{margin:2px 0 0}
+.tol-rel{list-style:none;margin:0;padding:0;display:grid;gap:12px;max-width:52em}
+.tol-rel li{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:baseline;gap:4px 10px;padding:12px 14px;border:1px solid var(--rule);border-radius:8px;background:var(--bg)}
+.tol-rel li .sym{width:22px;height:22px;align-self:center}
+.tol-rel a{color:var(--feat)}
+@media(max-width:600px){.tol-rel li{grid-template-columns:auto minmax(0,1fr)}.tol-rel li span{grid-column:1/-1}}
+.tol-all{display:flex;flex-wrap:wrap;gap:6px}
+.tol-all a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px;border:1px solid var(--rule);border-radius:99px;color:inherit;text-decoration:none;font-size:14px;background:var(--bg)}
+.tol-all a:hover{border-color:var(--ink)}
+.tol-all a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tol-all .sym{width:18px;height:18px}
+.tol-pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:22px;font-weight:700}
+.tol-pn a{color:var(--feat)}
+nav.crumb a{border:0;border-radius:0;padding:0;background:none;font-size:13px;color:#fff;text-decoration:underline;text-underline-offset:3px}
+nav.crumb a:hover{background:none;opacity:.85}

@@ -5,6 +5,7 @@
 ## 構成
 
 - `index.html` トップ（14種類の公差の図と操作、図面例、記入枠、データム、寸法公差との違い、TED、公差の組み合わせ、Ⓜ のページへのリンク、一覧表）
+- `tol/<id>/index.html` 14種類の公差ごとのページ（`tools/gen-tol.js` で作る。手で直さない）。説明は `lab.js` の `C`・`NT` から、似た公差との違いは `gen-tol.js` の `REL` から。動く図は図鑑トップと同じ `lab.js` を使い、`body` の `data-tol` で公差を決める。`lab.js` の `C`・`NT`・図鑑トップの動く図の HTML・`REL` を変えたら `node tools/gen-tol.js` を実行する
 - `mmc/index.html` 最大実体公差方式（ゲージピンと穴の図、Ⓜ の意味と使用例、図面での指示例）
 - `parts/index.html` 部品で見る図面の指示例（7部品）
 - `datum/index.html` なぜデータムが必要なのか（6自由度、データムの順番、測定のばらつき、公差域の向き、軸・穴のデータム）
@@ -13,16 +14,19 @@
 - `assets/js/common.js` 共通の部品（SVG生成 `S`/`sv`、記入枠 `fcf`、データム `dat`、TED `ted`、矢印・寸法、3D形状 `pr`/`cx3`、Ⓜ表示 `fixM`）
 - `assets/js/lab.js` / `parts.js` / `datum.js` / `mmc.js` / `mistakes.js` / `contact.js` 各ページのJS（`datum.js`・`mmc.js`・`mistakes.js`・`contact.js` は `{ }` ブロックで囲んでいる）
 - `assets/css/style.css` 全ページ共通のスタイル
+- `assets/img/og/*.jpg`・`_root/og.jpg` SNS で共有したときの画像（1200×630）。`node tools/gen-og.js`（Playwright）で作る。題名や公差を変えたら作り直す
+- `tools/` 開発用のスクリプト（公開しない）：`gen-tol.js`・`gen-og.js`・`mkpreview.py`
 
 ## 決まりごと
 
 - ビルドなし、ライブラリなし。classic script で `common.js` を先に読み込み、トップレベルの const を各ページで共有する。
-- パスはすべて相対パス（GitHub Pages のサブパスで動かすため）。例外は `404.html` で、どの深さの URL でも表示されるため `<base href="/kikakousa/">` を使う。ページを足したら `sitemap.xml`・`_root/sitemap.xml`・`build.sh`・各ページの `nav.gnav` を更新し、head に古い URL からの転送スクリプトと canonical（`https://vizmock.com/kikakousa/...`）を入れる。
+- パスはすべて相対パス（GitHub Pages のサブパスで動かすため）。例外は `404.html` で、どの深さの URL でも表示されるため `<base href="/kikakousa/">` を使う。ページを足したら `sitemap.xml`・`_root/sitemap.xml`・`build.sh`・各ページの `nav.gnav` を更新し、head に古い URL からの転送スクリプト、canonical（`https://vizmock.com/kikakousa/...`）、og:image、構造化データを入れる。
 - 3D は自前の SVG 描画（正投影、画家のアルゴリズム、裏面カリング）。半透明の公差域は不透明な色のタイルを `<g opacity=".15">` にまとめて最後に描く（タイルごとの透明度は色ムラの原因）。
 - Ⓜ は絵文字を使わない（iPhone で崩れる）。SVG は丸＋M、HTML は `fixM()` で `<span class="mm">M</span>` に置き換える。
 - 図の表記は JIS B 0021 / B 0023 に合わせる。データム三角形が寸法線の延長上なら軸線、外形線上なら面。
 - 文字と線が重ならないように配置する。番号の丸や記入枠は引き出し線を避ける。
 - UI の文言はやさしい日本語で書く。
+- SEO：ページの題名は「調べられる言葉｜サイト名」の形にする（例：「平行度とは｜記号・公差域・図面の指示例｜幾何公差ビジュアル図鑑」）。題名に Ⓜ などの記号は入れない（MMC と書く）。各ページに og:image（`summary_large_image`）と構造化データ（BreadcrumbList。入り口は WebSite、プロフィールは ProfilePage）を入れる。
 
 ## 確認
 

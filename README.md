@@ -15,6 +15,7 @@ index.html            トップ（14種類の図鑑）
 parts/index.html      部品で見る図面の指示例
 datum/index.html      なぜデータムが必要なのか（アニメーション）
 mmc/index.html        最大実体公差方式（Ⓜ）
+tol/<id>/index.html   14種類の公差ごとのページ（tools/gen-tol.js で作る）
 mistakes/index.html   間違えやすい指示の例
 contact/index.html    お問い合わせ（Formspree）
 assets/
