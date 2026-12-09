@@ -32,7 +32,7 @@
 
 ## 独自ドメインへの移行（予定）
 
-- ドメインは `vizmock.com`（Cloudflare で取得）。このサイトは `kikakousa.vizmock.com` で Cloudflare Pages から公開する（ビルドなし、出力フォルダはリポジトリの一番上）。アクセス解析は Cloudflare Web Analytics、検索のデータは Google Search Console（ドメインプロパティ）。
+- ドメインは `vizmock.com`（Cloudflare で取得）。このサイトは `kikakousa.vizmock.com` で Cloudflare Workers（静的アセット、GitHub と連携して `main` へのプッシュで自動公開）から公開する。設定は `wrangler.jsonc`。公開するファイルは `build.sh` で `dist/` にコピーする（CLAUDE.md などは公開しない）。ページのフォルダを足したら `build.sh` にも足す。アクセス解析は Cloudflare Web Analytics、検索のデータは Google Search Console（ドメインプロパティ）。
 - 新しい URL で開けることを確かめてから、次を書き換える：各ページの canonical と og:url、`sitemap.xml`、`robots.txt` の Sitemap（`https://ion000.github.io/kikakousa/` → `https://kikakousa.vizmock.com/`）。
 - 古い `ion000.github.io/kikakousa/` からは、各ページの head で新しい URL へ転送する（パスとハッシュを引き継ぐ）。新しい URL が開けるようになる前には入れない。
 
