@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-幾何公差ビジュアル図鑑（JIS B 0021 / ISO 1101）の静的サイト。GitHub Pages で公開している。著作権表示は「Kazuki Suzawa」（All rights reserved）。
+幾何公差ビジュアル図鑑（JIS B 0021 / ISO 1101）の静的サイト。`https://vizmock.com/kikakousa/` で公開している（Cloudflare Workers）。古い GitHub Pages（`ion000.github.io/kikakousa/`）は各ページの head のスクリプトで vizmock.com へ転送する。著作権表示は「Kazuki Suzawa」（All rights reserved）。
 
 ## 構成
 
@@ -16,7 +16,7 @@
 ## 決まりごと
 
 - ビルドなし、ライブラリなし。classic script で `common.js` を先に読み込み、トップレベルの const を各ページで共有する。
-- パスはすべて相対パス（GitHub Pages のサブパスで動かすため）。例外は `404.html` で、どの深さの URL でも表示されるため、`<base>` をスクリプトで決めている（`github.io` なら `/kikakousa/`、それ以外は `/`）。ページを足したら `sitemap.xml` と各ページの `nav.gnav` を更新する。
+- パスはすべて相対パス（GitHub Pages のサブパスで動かすため）。例外は `404.html` で、どの深さの URL でも表示されるため `<base href="/kikakousa/">` を使う。ページを足したら `sitemap.xml`・`_root/sitemap.xml`・`build.sh`・各ページの `nav.gnav` を更新し、head に古い URL からの転送スクリプトと canonical（`https://vizmock.com/kikakousa/...`）を入れる。
 - 3D は自前の SVG 描画（正投影、画家のアルゴリズム、裏面カリング）。半透明の公差域は不透明な色のタイルを `<g opacity=".15">` にまとめて最後に描く（タイルごとの透明度は色ムラの原因）。
 - Ⓜ は絵文字を使わない（iPhone で崩れる）。SVG は丸＋M、HTML は `fixM()` で `<span class="mm">M</span>` に置き換える。
 - 図の表記は JIS B 0021 / B 0023 に合わせる。データム三角形が寸法線の延長上なら軸線、外形線上なら面。
@@ -30,14 +30,14 @@
 - 文字と線の重なりは `getPointAtLength` で線をたどり、`<text>` の範囲に入る点を検出する。
 - ページを変更したら、言われなくてもプレビューのページ（claude.ai のアーティファクト、slug `3f479aa1-74fa-445a-8053-09adc28f8118`）も更新する。サイトと同じフォルダ構成（`index.html`、`datum/index.html`、`mistakes/index.html`、`contact/index.html`、`assets/...`）で上げ、トップの `index.html` だけ `<title>` の直後に `<meta name="claude:search">` を足す（リポジトリには入れない）。`parts/` を変えたときは `parts/index.html` と `parts.js` も含める。
 
-## 独自ドメインへの移行（予定）
+## 独自ドメイン（vizmock.com）
 
 - ドメインは `vizmock.com`（Cloudflare で取得）。フォルダの形で公開する：`vizmock.com/` に入り口、`vizmock.com/kikakousa/` にこの図鑑。ほかのツールはあとで `vizmock.com/link/` などに足す。
 - 公開は Cloudflare Workers（静的アセット、GitHub と連携して `main` へのプッシュで自動公開）。設定は `wrangler.jsonc`。Worker（名前 `kikakousa`）には、ダッシュボードでカスタムドメイン `vizmock.com`（ドメイン全体）をつないでいる。DNS と証明書は Cloudflare が自動で用意する。ほかのツールを別の Worker で足すときは、つなぎ方（ルートなど）を見直す。
 - 公開するファイルは `build.sh` で `dist/` に並べる：`_root/` の中身（入り口・404・robots.txt・sitemap.xml）を `dist/` に、図鑑のファイルを `dist/kikakousa/` に。CLAUDE.md などは公開しない。ページのフォルダを足したら `build.sh` と `_root/sitemap.xml` にも足す。`_root/` は GitHub Pages では公開されない（`_` で始まるフォルダは Jekyll が除外する）。
 - 図鑑の `404.html` は `<base href="/kikakousa/">`。GitHub Pages でも vizmock.com でも同じパスなので、そのまま動く。
-- 新しい URL で開けることを確かめてから、次を書き換える：各ページの canonical と og:url（`https://ion000.github.io/kikakousa/` → `https://vizmock.com/kikakousa/`）。`sitemap.xml` は `_root/sitemap.xml` を使う。
-- 古い `ion000.github.io/kikakousa/` からは、各ページの head で `https://vizmock.com` ＋ 同じパスへ転送する（パスとハッシュを引き継ぐ）。新しい URL が開けるようになる前には入れない。
+- canonical と og:url は `https://vizmock.com/kikakousa/...`。検索エンジンに出す sitemap は `https://vizmock.com/sitemap.xml`（`_root/sitemap.xml`）。
+- 古い `ion000.github.io/kikakousa/` からは、各ページの head で `https://vizmock.com` ＋ 同じパスへ転送する（パスとハッシュを引き継ぐ）。
 
 ## Git
 
