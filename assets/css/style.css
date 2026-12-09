@@ -228,8 +228,9 @@ nav.gnav .gtabs a[aria-current=page]{border-bottom-color:#fff}
 /* 記入枠の欄（span）の余白と区切り線が、Ⓜ の丸（span.mm）にもかかって横長になるのを防ぐ */
 .bigframe span.mm,.frame span.mm{display:inline-flex;padding:0;border:.09em solid currentColor;border-radius:50%;width:1.1em;height:1.1em;margin:0 .06em 0 .2em}
 
-/* 部品の説明で Ⓜ が出てくる項目の、最大実体公差のページへのリンク（ボタンの外に置く） */
-.cl-mm{display:inline-block;margin:6px 0 0 52px;font-size:14px;font-weight:700;color:var(--feat)}
+/* 部品の説明の各項目の下に置く、公差のページと最大実体公差のページへのリンク（ボタンの外に置く） */
+.cl-links{display:flex;flex-wrap:wrap;gap:4px 18px;margin:6px 0 0 52px}
+.cl-links a{font-size:14px;font-weight:700;color:var(--feat)}
 
 /* 公差ごとのページ（tol/<id>/） */
 .crumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;margin:0 0 10px;opacity:.9}

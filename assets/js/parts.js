@@ -91,6 +91,8 @@ ex2(269,363,269,451)+ex2(305,425,305,451)+`<path class="ld" style="stroke-width:
 B2(0,340,60,'sprof','0.3',['A','B','C'],sel,1)+lead([340,72],[250,72],[250,143])+B2(1,90,212,'flat','0.2',[],sel)+lead([100,212],[100,200])+lb(340,334,'2×M3')+B2(2,340,340,'pos','φ0.2',['A','B','C'],sel,1)+lead([340,352],[274,355])}
 
 ];
+/* 公差の名前（各公差のページへのリンクに使う） */
+const TN={straight:'真直度',flat:'平面度',round:'真円度',cyl:'円筒度',lprof:'線の輪郭度',sprof:'面の輪郭度',para:'平行度',perp:'直角度',angle:'傾斜度',pos:'位置度',coax:'同軸度',sym:'対称度',crun:'円周振れ',trun:'全振れ'};
 let pcur=0,psel=0,pv=null;
 const rP=()=>{const sv3=$('#p3'),bx=$('#pf3'),W=bx.clientWidth,H=bx.clientHeight;if(!W)return;const pt=PT[pcur];if(!pv||pv.k!=pcur){const m=pt.build();let lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];for(const q of m.F)for(const p of q.p)for(let i=0;i<3;i++){lo[i]=Math.min(lo[i],p[i]);hi[i]=Math.max(hi[i],p[i])}pv={k:pcur,m,c:lo.map((v,i)=>(v+hi[i])/2),r:Math.hypot(hi[0]-lo[0],hi[1]-lo[1],hi[2]-lo[2])/2,y:m.y??-.6,b:m.b??.45}}
 const m=pv.m,cy=Math.cos(pv.y),sy=Math.sin(pv.y),cb=Math.cos(pv.b),sb=Math.sin(pv.b),k=Math.min(W*.42,H*.4)/pv.r,ox=W/2,oy=H*.52,sg=pt.calls[psel];
@@ -115,7 +117,7 @@ h+=`<path class="ln" style="stroke-width:.8" d="M${f(a[0])},${f(a[1])}L${f(a[0]+
 sv3.setAttribute('viewBox',`0 0 ${W} ${H}`);sv3.innerHTML=h};
 const pdraw=()=>{const pt=PT[pcur];$('#p2').setAttribute('viewBox',pt.vb);$('#p2').innerHTML=pt.d2(psel);$('#plead').textContent=pt.lead;
 document.querySelectorAll('#ptab button').forEach((b,i)=>b.setAttribute('aria-pressed',i==pcur));
-$('#pcl').innerHTML=pt.calls.map((c,i)=>`<li><button type="button" class="cl" data-i="${i}" aria-pressed="${i==psel}"><span class="cn">${i+1}</span><span><b>${c.t}</b><span class="frame sm"><span>${sv(c.id)}</span><span>${c.v}</span>${c.ds.map(d=>`<span>${d}</span>`).join('')}</span><span class="cx">${c.x}</span></span></button>${/Ⓜ/.test(c.v+c.t+c.x)?'<a class="cl-mm" href="../mmc/index.html">最大実体公差方式（Ⓜ）について →</a>':''}</li>`).join('');rP()};
+$('#pcl').innerHTML=pt.calls.map((c,i)=>`<li><button type="button" class="cl" data-i="${i}" aria-pressed="${i==psel}"><span class="cn">${i+1}</span><span><b>${c.t}</b><span class="frame sm"><span>${sv(c.id)}</span><span>${c.v}</span>${c.ds.map(d=>`<span>${d}</span>`).join('')}</span><span class="cx">${c.x}</span></span></button><span class="cl-links"><a href="../tol/${c.id}/index.html">${TN[c.id]}について →</a>${/Ⓜ/.test(c.v+c.t+c.x)?'<a href="../mmc/index.html">最大実体公差方式（Ⓜ）について →</a>':''}</span></li>`).join('');rP()};
 $('#ptab').innerHTML=PT.map((p,i)=>`<button type="button" data-i="${i}">${p.nm}</button>`).join('');
 $('#ptab').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pcur=+b.dataset.i;psel=0;pdraw()});
 $('#pcl').addEventListener('click',e=>{const b=e.target.closest('.cl');if(!b)return;psel=+b.dataset.i;pdraw()});
