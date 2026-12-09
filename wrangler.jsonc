@@ -1,5 +1,5 @@
 // Cloudflare Workers（静的アセット）でこのサイトを公開する設定。
-// 公開するファイルは build.sh で dist にコピーする（CLAUDE.md などは公開しない）。
+// 公開するファイルは build.sh で dist に並べる（vizmock.com/ に入り口、vizmock.com/kikakousa/ に図鑑。CLAUDE.md などは公開しない）。
 {
   "name": "kikakousa",
   "compatibility_date": "2026-11-01",
