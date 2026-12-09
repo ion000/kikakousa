@@ -1,0 +1,21 @@
+/* vizmock.com の入り口とプロフィールのページ用（図鑑の style.css の上に重ねる） */
+.vm-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(20em,100%),1fr));gap:16px;margin:0;padding:0;list-style:none}
+.vm-tool{display:flex;flex-direction:column;gap:8px;height:100%;padding:20px 22px;border:1.5px solid var(--ink);border-radius:10px;background:var(--bg);color:inherit;text-decoration:none}
+a.vm-tool:hover{background:color-mix(in srgb,var(--feat) 6%,var(--bg))}
+.vm-tool b{font-size:20px;font-weight:900}.vm-tool>span{color:var(--mute)}
+.vm-tool .vm-go{margin-top:auto;font-weight:700;color:var(--feat)}
+.vm-tool.soon{border-style:dashed;border-color:var(--rule)}.vm-tool.soon .vm-go{color:var(--mute)}
+.vm-sub{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0;padding:0;list-style:none}
+.vm-sub a{display:inline-block;padding:4px 10px;border:1px solid var(--rule);border-radius:99px;font-size:13px;color:inherit;text-decoration:none;background:var(--soft)}
+.vm-sub a:hover{border-color:var(--ink)}
+.vm-lead{font-size:clamp(20px,2.6vw,26px);font-weight:900;margin:0 0 8px}
+.vm-me{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 24px;align-items:center}
+.vm-av{width:96px;height:96px;flex:none}
+.vm-me h2{margin:0 0 2px}.vm-me p{margin:0}
+.vm-role{color:var(--mute);font-weight:500}
+.vm-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(14em,100%),1fr));gap:12px;margin:0;padding:0;list-style:none}
+.vm-facts li{padding:14px 16px;border:1px solid var(--rule);border-radius:10px;background:var(--bg)}
+.vm-facts b{display:block;font-size:13px;color:var(--mute);font-weight:500}
+.vm-facts span{font-size:18px;font-weight:900}
+.vm-more{font-weight:700;color:var(--feat)}
+@media(max-width:600px){.vm-me{grid-template-columns:minmax(0,1fr)}.vm-av{width:80px;height:80px}}

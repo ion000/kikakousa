@@ -35,10 +35,15 @@
 
 - ドメインは `vizmock.com`（Cloudflare で取得）。フォルダの形で公開する：`vizmock.com/` に入り口、`vizmock.com/kikakousa/` にこの図鑑。ほかのツールはあとで `vizmock.com/link/` などに足す。
 - 公開は Cloudflare Workers（静的アセット、GitHub と連携して `main` へのプッシュで自動公開）。設定は `wrangler.jsonc`。Worker（名前 `kikakousa`）には、ダッシュボードでカスタムドメイン `vizmock.com`（ドメイン全体）をつないでいる。DNS と証明書は Cloudflare が自動で用意する。ほかのツールを別の Worker で足すときは、つなぎ方（ルートなど）を見直す。
-- 公開するファイルは `build.sh` で `dist/` に並べる：`_root/` の中身（入り口・404・robots.txt・sitemap.xml）を `dist/` に、図鑑のファイルを `dist/kikakousa/` に。CLAUDE.md などは公開しない。ページのフォルダを足したら `build.sh` と `_root/sitemap.xml` にも足す。`_root/` は GitHub Pages では公開されない（`_` で始まるフォルダは Jekyll が除外する）。
+- 公開するファイルは `build.sh` で `dist/` に並べる：`_root/` の中身（入り口 `index.html`、プロフィール `profile/`、共通スタイル `vm.css`、404・robots.txt・sitemap.xml）を `dist/` に、図鑑のファイルを `dist/kikakousa/` に。CLAUDE.md などは公開しない。ページのフォルダを足したら `build.sh` と `_root/sitemap.xml` にも足す。`_root/` は GitHub Pages では公開されない（`_` で始まるフォルダは Jekyll が除外する）。
 - 図鑑の `404.html` は `<base href="/kikakousa/">`。GitHub Pages でも vizmock.com でも同じパスなので、そのまま動く。
 - canonical と og:url は `https://vizmock.com/kikakousa/...`。検索エンジンに出す sitemap は `https://vizmock.com/sitemap.xml`（`_root/sitemap.xml`）。
 - 古い `ion000.github.io/kikakousa/` からは、各ページの head で `https://vizmock.com` ＋ 同じパスへ転送する（パスとハッシュを引き継ぐ）。
+
+## 載せないこと
+
+- 会社が副業禁止なので、仕事の依頼の案内・料金・収益化に関する文言は載せない（お問い合わせの種類にも入れない）。広告を入れる話が出たら、就業規則の確認を先にすすめる。
+- プロフィールには、本人から聞いたこと（機械設計、経験10年）とサイトから分かることだけを書く。経歴や気持ちを作って書かない。
 
 ## Git
 
