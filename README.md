@@ -14,6 +14,7 @@
 index.html            トップ（14種類の図鑑）
 parts/index.html      部品で見る図面の指示例
 datum/index.html      なぜデータムが必要なのか（アニメーション）
+mmc/index.html        最大実体公差方式（Ⓜ）
 mistakes/index.html   間違えやすい指示の例
 contact/index.html    お問い合わせ（Formspree）
 assets/
@@ -22,6 +23,7 @@ assets/
   js/lab.js           トップページの図と操作
   js/parts.js         部品の例のデータと3D表示
   js/datum.js         データムのページのアニメーション
+  js/mmc.js           最大実体公差方式のページの図
   js/mistakes.js      間違えやすい例の図
   js/contact.js       お問い合わせの送信
   img/favicon.svg     ファビコン

@@ -4,13 +4,14 @@
 
 ## 構成
 
-- `index.html` トップ（14種類の公差の図と操作、図面例、記入枠、データム、寸法公差との違い、TED、Ⓜ、一覧表）
+- `index.html` トップ（14種類の公差の図と操作、図面例、記入枠、データム、寸法公差との違い、TED、公差の組み合わせ、Ⓜ のページへのリンク、一覧表）
+- `mmc/index.html` 最大実体公差方式（ゲージピンと穴の図、Ⓜ の意味と使用例、図面での指示例）
 - `parts/index.html` 部品で見る図面の指示例（7部品）
 - `datum/index.html` なぜデータムが必要なのか（6自由度、データムの順番、測定のばらつき、公差域の向き、軸・穴のデータム）
 - `mistakes/index.html` 間違えやすい指示の例（間違いと正しい指示の図を並べる）
 - `contact/index.html` お問い合わせ（Formspree に送信。フォームIDは `form#cf` の `data-id`。空なら送信ボタンを止めて「準備中」を出す）。各ページのフッターからリンクする
 - `assets/js/common.js` 共通の部品（SVG生成 `S`/`sv`、記入枠 `fcf`、データム `dat`、TED `ted`、矢印・寸法、3D形状 `pr`/`cx3`、Ⓜ表示 `fixM`）
-- `assets/js/lab.js` / `parts.js` / `datum.js` / `mistakes.js` / `contact.js` 各ページのJS（`datum.js`・`mistakes.js`・`contact.js` は `{ }` ブロックで囲んでいる）
+- `assets/js/lab.js` / `parts.js` / `datum.js` / `mmc.js` / `mistakes.js` / `contact.js` 各ページのJS（`datum.js`・`mmc.js`・`mistakes.js`・`contact.js` は `{ }` ブロックで囲んでいる）
 - `assets/css/style.css` 全ページ共通のスタイル
 
 ## 決まりごと
@@ -28,7 +29,7 @@
 - `node --check assets/js/*.js` で構文チェック。
 - `python3 -m http.server` で開き、Playwright で PC（幅1200）とスマホ（幅390）のスクリーンショットを撮って確認する。
 - 文字と線の重なりは `getPointAtLength` で線をたどり、`<text>` の範囲に入る点を検出する。
-- ページを変更したら、言われなくてもプレビューのページ（claude.ai のアーティファクト、slug `3f479aa1-74fa-445a-8053-09adc28f8118`）も更新する。サイトと同じフォルダ構成（`index.html`、`datum/index.html`、`mistakes/index.html`、`contact/index.html`、`assets/...`）で上げ、トップの `index.html` だけ `<title>` の直後に `<meta name="claude:search">` を足す（リポジトリには入れない）。`parts/` を変えたときは `parts/index.html` と `parts.js` も含める。
+- ページを変更したら、言われなくてもプレビューのページ（claude.ai のアーティファクト、slug `3f479aa1-74fa-445a-8053-09adc28f8118`）も更新する。サイトと同じフォルダ構成（`index.html`、`datum/index.html`、`mmc/index.html`、`mistakes/index.html`、`contact/index.html`、`assets/...`）で上げ、トップの `index.html` だけ `<title>` の直後に `<meta name="claude:search">` を足す（リポジトリには入れない）。`parts/` を変えたときは `parts/index.html` と `parts.js` も含める。
 
 ## 独自ドメイン（vizmock.com）
 

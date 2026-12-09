@@ -6,4 +6,4 @@ set -e
 rm -rf dist
 mkdir -p dist/kikakousa
 cp -r _root/. dist/
-cp -r index.html 404.html robots.txt sitemap.xml LICENSE assets datum parts mistakes contact dist/kikakousa/
+cp -r index.html 404.html robots.txt sitemap.xml LICENSE assets datum parts mistakes mmc contact dist/kikakousa/

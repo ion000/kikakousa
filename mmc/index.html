@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!-- 古い URL（ion000.github.io/kikakousa/）で開かれたら、同じページの vizmock.com へ移す -->
+<script>if(location.hostname.endsWith('github.io'))location.replace('https://vizmock.com'+location.pathname+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>最大実体公差方式（Ⓜ）｜幾何公差ビジュアル図鑑</title>
+<meta name="description" content="最大実体公差方式（Ⓜ、JIS B 0023 / ISO 2692）を、ゲージピンと穴の図で解説。穴が大きく仕上がるほど位置ずれを許せるボーナス公差の考え方、Ⓜ の意味と使いどころ、図面での指示例がわかります。">
+<link rel="canonical" href="https://vizmock.com/kikakousa/mmc/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="最大実体公差方式（Ⓜ）｜幾何公差ビジュアル図鑑">
+<meta property="og:description" content="最大実体公差方式（Ⓜ、JIS B 0023 / ISO 2692）を、ゲージピンと穴の図で解説。穴が大きく仕上がるほど位置ずれを許せるボーナス公差の考え方、Ⓜ の意味と使いどころ、図面での指示例がわかります。">
+<meta property="og:url" content="https://vizmock.com/kikakousa/mmc/">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<nav class="gnav" aria-label="サイト内のページ"><div class="in"><a class="gbrand" href="../index.html">幾何公差ビジュアル図鑑</a><div class="gtabs scroll"><a href="../index.html">図鑑トップ</a><a href="../datum/index.html">なぜデータム？</a><a href="../mmc/index.html" aria-current="page">最大実体公差</a><a href="../parts/index.html">部品で見る図面例</a><a href="../mistakes/index.html">間違えやすい例</a></div></div></nav>
+<header class="band"><div class="in">
+<h1>最大実体公差方式（Ⓜ）</h1>
+<p>記入枠の公差値の後ろに付く Ⓜ は、「相手の部品が入れば合格」という考え方を図面に書くための記号です。穴が大きく仕上がるほど、位置のずれを多く許せるしくみを、ゲージの図で確かめられます。</p>
+<nav class="toc" aria-label="このページの目次"><span class="tl">このページの内容</span><div class="scroll"><a href="#gauge">ゲージで考える</a><a href="#meaning">Ⓜ の意味</a><a href="#use">使用例</a><a href="#drawing">図面での指示例</a></div></nav>
+</div></header>
+<main>
+<section class="band" id="gauge"><div class="in">
+<h2>Ⓜ が付くと、穴が大きいほど位置ずれを許せる</h2>
+<div class="two" style="align-items:start">
+<div>
+<p style="margin-top:0">例：穴 φ10 <sup>+0.1</sup><sub>0</sub>、位置度 <b>φ0.1 Ⓜ</b>。考え方は「相手のボルトが通れば合格」です。</p>
+<ul class="mlist">
+<li><b>ゲージピンは φ9.9 で固定</b>穴の最小径 10.0 から位置度 0.1 を引いた太さのピンを、真位置に立てます。これが穴に通れば合格です。</li>
+<li><b>穴が大きいほど、すき間が増える</b>穴を大きく仕上げるとピンとのすき間が増え、そのぶん中心がずれても通ります。この増えた分を「ボーナス公差」と呼びます。</li>
+<li><b>Ⓜ なしなら φ0.1 のまま</b>点線の円です。穴径が大きくても、位置度の公差は増えません。</li>
+</ul>
+<table class="mt dsk"><thead><tr><th>穴径</th><th>ボーナス</th><th>使える位置度</th></tr></thead><tbody class="mtb"></tbody></table>
+</div>
+<div>
+<div class="sheet"><div class="fig" id="mfig" style="min-height:360px"><svg id="msv" role="img" aria-label="ゲージピンと穴の図"></svg></div>
+<div class="legend"><span><i style="background:var(--part);border:1px solid var(--ink)"></i>ゲージピン φ9.9</span><span><i style="background:var(--feat);height:4px"></i>実際の穴</span><span><i style="background:var(--zt);border:1.5px dashed var(--zone)"></i>Ⓜ ありの公差域</span><span><i style="border-top:1.5px dashed var(--ink);height:0"></i>Ⓜ なしの公差域</span><span><i style="background:#ffc400;opacity:.6;height:7px"></i>ピンが当たる部分</span><span>すき間は拡大表示</span></div></div>
+<div class="ctl mctl">
+<div><label for="hs">仕上がった穴径 <output id="ho"></output></label><input type="range" id="hs" min="10" max="10.1" step="0.01" value="10.05"></div>
+<div><label for="hp">穴の位置ずれ（位置度） <output id="hpo"></output></label><input type="range" id="hp" min="0" max="0.2" step="0.01" value="0.12"></div>
+</div>
+<div class="bar" aria-hidden="true"><i id="b1" style="background:var(--zone)"></i><i id="b2" style="background:var(--feat)"></i></div>
+<div style="display:flex;justify-content:space-between;font-size:13px;color:var(--mute)"><span>赤：指示した φ0.10</span><span>青：ボーナス</span></div>
+<div class="ver" id="mver" style="margin-top:12px" aria-live="polite"></div>
+<table class="mt mob" style="margin-top:16px"><thead><tr><th>穴径</th><th>ボーナス</th><th>使える位置度</th></tr></thead><tbody class="mtb"></tbody></table>
+
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="meaning"><div class="in">
+<div class="mx" style="margin-top:0;padding-top:0;border-top:0">
+<div>
+<h3 class="dh" style="margin-top:0">Ⓜ の意味</h3>
+<p><b>M は Maximum Material（最大実体）</b>の頭文字です。最大実体状態とは、寸法公差の範囲内で部品の材料がいちばん多くなる状態のことで、穴なら最も小さく、軸なら最も太く仕上がったときを指します。</p>
+<div class="scroll"><table class="mt2"><thead><tr><th>形体</th><th>最大実体寸法</th><th>例</th></tr></thead><tbody>
+<tr><td>穴（内側の形体）</td><td>許される最小の径</td><td>φ10 <sup>+0.1</sup><sub>0</sub> → φ10.00</td></tr>
+<tr><td>軸（外側の形体）</td><td>許される最大の径</td><td>φ10 <sup>0</sup><sub>−0.1</sub> → φ10.00</td></tr>
+</tbody></table></div>
+<p>記入枠では、公差値の後ろに Ⓜ を書きます。「公差値は最大実体のときの値で、そこから離れて仕上がった分だけ公差を増やしてよい」という意味です。データム記号の後ろに付けると、データム側の大きさのばらつきも考慮できます。</p>
+<div class="bigframe" style="font-size:clamp(20px,3.4vw,28px);margin:6px 0 4px" aria-label="位置度 φ0.1 最大実体 データム A B"><span id="mfs"></span><span>φ0.1 Ⓜ</span><span>A</span><span>B</span></div>
+<p style="margin-top:10px">ゲージピンの太さ φ9.9（＝最大実体寸法 10.0 − 位置度 0.1）は「最大実体実効寸法」と呼ばれます。穴が最小径で、位置も許容いっぱいにずれたときでも必ず残る通り道の太さで、相手のボルトがこれより細ければ必ず入ります。軸の場合は 最大実体寸法 ＋ 幾何公差 になります。根拠の規格は JIS B 0023（ISO 2692 に対応）です。</p>
+</div>
+<div id="use">
+<h3 class="dh" style="margin-top:0">使用例</h3>
+<ul class="mlist">
+<li><b>ボルトで締結する通し穴の位置度</b>2枚の板やフランジのボルト穴。穴が大きく仕上がればボルトとのすき間が増えるので、位置ずれを多めに許しても組み付けられます。</li>
+<li><b>すきまばめのピンと穴</b>位置決めピンや段付きピンが相手の穴に入ればよい場合。ピン側の位置度や真直度に Ⓜ を付けます。</li>
+<li><b>軸の真直度</b>φ10 の軸に「真直度 φ0.05 Ⓜ」とすると、細く仕上がった軸ほど曲がりを多く許せます。相手の穴に入るかどうかが基準になります。</li>
+<li><b>機能ゲージで検査したいとき</b>φ9.9 のピンを立てた治具に入るかどうかで、寸法と位置をまとめて素早く合否判定できます。</li>
+</ul>
+<p style="margin:4px 0 2px"><b>向かない場所</b></p>
+<p style="margin:0">圧入部、シール面、歯車の中心距離や軸受の位置など、すき間ではなく位置そのものの精度が機能を決める部分。穴が大きく仕上がっても位置を緩めてはいけないので、Ⓜ を付けずに指示します。</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="drawing"><div class="in">
+<h2>図面での指示例</h2>
+<div class="dwg">
+<figure class="sheet"><svg id="mdw1" class="d2" viewBox="0 0 440 334" role="img" aria-label="4つのボルト通し穴に、最大実体公差方式の位置度を指示した図面"></svg><figcaption>ボルトの通し穴：4×φ10<sup>+0.1</sup><sub>0</sub> に位置度 φ0.1 Ⓜ（データム A は板の裏面）</figcaption></figure>
+<figure class="sheet"><svg id="mdw2" class="d2" viewBox="0 0 440 250" role="img" aria-label="ピンの軸線の真直度に、最大実体公差方式を指示した図面"></svg><figcaption>ピン：φ10<sup>0</sup><sub>−0.1</sub> の軸線に真直度 φ0.05 Ⓜ</figcaption></figure>
+</div>
+<div class="mlist2" style="margin-top:16px">
+<div><b>通し穴：ゲージは φ9.9 のピン4本</b>4つの穴の位置を TED で決め、位置度 φ0.1 Ⓜ を付けます。検査は、最大実体実効寸法 φ9.9（＝10.0 − 0.1）のピン4本を TED の位置に立てたゲージで行い、4つの穴に同時に入れば合格です。穴が φ10.1 に仕上がれば、位置度は φ0.2 まで許されます。</div>
+<div><b>ピン：ゲージは φ10.05 の穴</b>記入枠を寸法線につなぐと、ピンの軸線が対象になります。検査は、最大実体実効寸法 φ10.05（＝10.0 ＋ 0.05）の穴のゲージで行い、ピン全体が通れば合格です。ピンが φ9.9 に仕上がれば、真直度は φ0.15 まで許されます。</div>
+<div><b>Ⓜ の位置に注意</b>Ⓜ は公差値のすぐ後ろに書きます。データムの後ろに書くと、データム側の大きさのばらつきを使う意味になり、別の指示になります。</div>
+</div>
+<p style="margin-top:20px"><a href="../index.html#ted">TED の説明を見る →</a>　<a href="../mistakes/index.html#m-mmc">Ⓜ の間違えやすい使い方を見る →</a>　<a href="../index.html">図鑑トップへ →</a></p>
+</div></section>
+</main>
+<footer class="band"><div class="in">JIS B 0021（ISO 1101）の考え方に沿った学習用の解説です。図の誤差は見やすいように大きく拡大しており、評価方法は簡略化しています。実務では最新の規格と社内基準を確認してください。<p style="margin:10px 0 0"><a href="../contact/index.html">お問い合わせ</a></p><p style="margin:10px 0 0">© 2026 Kazuki Suzawa. All rights reserved. 本サイトの文章・図・プログラムの無断転載・複製を禁じます。</p></div></footer>
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/mmc.js"></script>
+</body>
+</html>
