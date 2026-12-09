@@ -14,7 +14,7 @@
 .vm-more{font-weight:700;color:var(--feat)}
 @media(max-width:600px){.vm-me{grid-template-columns:minmax(0,1fr)}.vm-av{width:80px;height:80px}}
 
-/* アプリの一覧（ストア風） */
+/* 公開しているものの一覧（ストア風） */
 .vm-h3{font-size:20px;font-weight:900;color:var(--ink);margin:36px 0 6px}
 .vm-apps{list-style:none;margin:0;padding:0}
 .vm-app{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--rule)}
