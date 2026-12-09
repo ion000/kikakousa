@@ -240,8 +240,8 @@ for(const d of mc.da){const a=Pj(d.p),x=d.at[0]*W,y=d.at[1]*H,b=near(a,x,y,26,26
 s+=`<path class="ld" d="M${f(b[0])},${f(b[1])}L${f(a[0])},${f(a[1])}"/><path class="ar" d="M${f(a[0]+px)},${f(a[1]+py)}L${f(a[0]-px)},${f(a[1]-py)}L${f(a[0]+12*Math.cos(g))},${f(a[1]+12*Math.sin(g))}Z"/><rect class="db" x="${f(x)}" y="${f(y)}" width="26" height="26"/><text x="${f(x+13)}" y="${f(y+19)}" text-anchor="middle" class="tb">${d.L}</text>`}
 for(const q of mc.fr){const a=Pj(q.p),x=Math.min(q.at[0]*W,W-fw(q.v,q.ds)-6),y=q.at[1]*H,b=near(a,x,y,fw(q.v,q.ds),24);s+=lead(b,a)+fcf(x,y,q.id,q.v,q.ds)}
 sv3.setAttribute('viewBox',`0 0 ${W} ${H}`);sv3.innerHTML=s};
-const dwg=()=>{$('#d2').innerHTML=D2[cur]();if($('#dn'))$('#dn').textContent=NT[cur];mk='';r3()};
-{const bx=$('#f3');let dr=null;bx.addEventListener('pointerdown',e=>{dr=[e.clientX,e.clientY];bx.setPointerCapture(e.pointerId)});bx.addEventListener('pointermove',e=>{if(!dr)return;vy+=(e.clientX-dr[0])*.01;vp=Math.max(.05,Math.min(1.25,vp+(e.clientY-dr[1])*.01));dr=[e.clientX,e.clientY];r3()});bx.addEventListener('pointerup',()=>dr=null);bx.addEventListener('pointercancel',()=>dr=null);bx.addEventListener('dblclick',()=>{mk='';r3()});const ro3=new ResizeObserver(r3);ro3.observe(bx)}
+const dwg=()=>{if(!$('#d2'))return;$('#d2').innerHTML=D2[cur]();if($('#dn'))$('#dn').textContent=NT[cur];mk='';r3()};
+if($('#f3')){const bx=$('#f3');let dr=null;bx.addEventListener('pointerdown',e=>{dr=[e.clientX,e.clientY];bx.setPointerCapture(e.pointerId)});bx.addEventListener('pointermove',e=>{if(!dr)return;vy+=(e.clientX-dr[0])*.01;vp=Math.max(.05,Math.min(1.25,vp+(e.clientY-dr[1])*.01));dr=[e.clientX,e.clientY];r3()});bx.addEventListener('pointerup',()=>dr=null);bx.addEventListener('pointercancel',()=>dr=null);bx.addEventListener('dblclick',()=>{mk='';r3()});const ro3=new ResizeObserver(r3);ro3.observe(bx)}
 
 const panel=()=>{const c=C.find(x=>x.id==cur),t=+tt.value,e=+ee.value,ok=e<=t+1e-9;
 document.querySelectorAll('.k').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id==cur));

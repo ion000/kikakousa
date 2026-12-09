@@ -35,9 +35,13 @@ const REL = {
 
 /* 図鑑トップの動く図の部分を、そのまま使う（選ぶボタン・説明のカード・リンク・注記は除く） */
 const top = fs.readFileSync(path.join(R, 'index.html'), 'utf8');
-let viewer = top.slice(top.indexOf('<div class="head">'), top.indexOf('<p class="dn" id="dn"></p>'));
+/* 図面での指示例（2D の図面と 3D モデル）。図鑑トップには置かず、公差ごとのページだけに置く */
+const DWG = '<h3 class="dh">図面での指示例</h3>\n<div class="dwg"><figure class="sheet"><svg id="d2" viewBox="0 0 400 260" role="img" aria-label="図面の指示例"></svg><figcaption>図面（2D）</figcaption></figure><figure class="sheet"><div class="fig" id="f3"><svg id="d3" role="img" aria-label="3Dモデルの指示例"></svg></div><figcaption>3Dモデル（ドラッグで回転）</figcaption></figure></div>\n';
+const vEnd = top.indexOf('</div>\n</div></section>', top.indexOf('<div class="head">'));
+let viewer = top.slice(top.indexOf('<div class="head">'), vEnd);
 viewer = viewer.replace('<div class="ex" id="ex"></div>\n', '').replace(/<p style="margin:14px 0 0"><a id="more"[^\n]*\n/, '');
-if (viewer.includes('id="ex"') || viewer.includes('id="more"')) throw new Error('viewer slice');
+if (viewer.includes('id="ex"') || viewer.includes('id="more"') || viewer.includes('id="d2"')) throw new Error('viewer slice');
+viewer += DWG;
 
 const head = top.slice(0, top.indexOf('<title>'));
 const gnav = top.slice(top.indexOf('<nav class="gnav"'), top.indexOf('</nav>', top.indexOf('<nav class="gnav"')) + 6)
