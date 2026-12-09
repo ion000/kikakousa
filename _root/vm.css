@@ -19,5 +19,5 @@ a.vm-tool:hover{background:color-mix(in srgb,var(--feat) 6%,var(--bg))}
 .vm-facts span{font-size:18px;font-weight:900}
 .vm-more{font-weight:700;color:var(--feat)}
 @media(max-width:600px){.vm-me{grid-template-columns:minmax(0,1fr)}.vm-av{width:80px;height:80px}}
-.vm-ic{width:56px;height:56px;flex:none;margin-bottom:4px}
+.vm-ic{width:88px;height:88px;flex:none;margin-bottom:6px}
 .vm-tool.soon .vm-ic{opacity:.7}
