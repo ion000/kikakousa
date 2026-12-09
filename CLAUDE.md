@@ -33,7 +33,7 @@
 ## 独自ドメインへの移行（予定）
 
 - ドメインは `vizmock.com`（Cloudflare で取得）。フォルダの形で公開する：`vizmock.com/` に入り口、`vizmock.com/kikakousa/` にこの図鑑。ほかのツールはあとで `vizmock.com/link/` などに足す。
-- 公開は Cloudflare Workers（静的アセット、GitHub と連携して `main` へのプッシュで自動公開）。設定は `wrangler.jsonc`。Worker のルートは `vizmock.com/*`（ダッシュボードで設定。DNS は `@` に AAAA `100::` をプロキシありで置く）。
+- 公開は Cloudflare Workers（静的アセット、GitHub と連携して `main` へのプッシュで自動公開）。設定は `wrangler.jsonc`。Worker（名前 `kikakousa`）には、ダッシュボードでカスタムドメイン `vizmock.com`（ドメイン全体）をつないでいる。DNS と証明書は Cloudflare が自動で用意する。ほかのツールを別の Worker で足すときは、つなぎ方（ルートなど）を見直す。
 - 公開するファイルは `build.sh` で `dist/` に並べる：`_root/` の中身（入り口・404・robots.txt・sitemap.xml）を `dist/` に、図鑑のファイルを `dist/kikakousa/` に。CLAUDE.md などは公開しない。ページのフォルダを足したら `build.sh` と `_root/sitemap.xml` にも足す。`_root/` は GitHub Pages では公開されない（`_` で始まるフォルダは Jekyll が除外する）。
 - 図鑑の `404.html` は `<base href="/kikakousa/">`。GitHub Pages でも vizmock.com でも同じパスなので、そのまま動く。
 - 新しい URL で開けることを確かめてから、次を書き換える：各ページの canonical と og:url（`https://ion000.github.io/kikakousa/` → `https://vizmock.com/kikakousa/`）。`sitemap.xml` は `_root/sitemap.xml` を使う。
