@@ -10,7 +10,7 @@
 - `parts/index.html` 部品で見る図面の指示例（7部品）
 - `datum/index.html` なぜデータムが必要なのか（6自由度、データムの順番、測定のばらつき、公差域の向き、軸・穴のデータム）
 - `mistakes/index.html` 間違えやすい指示の例（間違いと正しい指示の図を並べる）
-- `contact/index.html` お問い合わせ（Formspree に送信。フォームIDは `form#cf` の `data-id`。空なら送信ボタンを止めて「準備中」を出す）。各ページのフッターからリンクする
+- `contact/index.html` お問い合わせ（Formspree に送信。フォームIDは `form#cf` の `data-id`（いまは `xbgydabq`、送り先は vizmock 用の Gmail）。空なら送信ボタンを止めて「準備中」を出す）。各ページのフッターからリンクする
 - `assets/js/common.js` 共通の部品（SVG生成 `S`/`sv`、記入枠 `fcf`、データム `dat`、TED `ted`、矢印・寸法、3D形状 `pr`/`cx3`、Ⓜ表示 `fixM`）
 - `assets/js/lab.js` / `parts.js` / `datum.js` / `mmc.js` / `mistakes.js` / `contact.js` 各ページのJS（`datum.js`・`mmc.js`・`mistakes.js`・`contact.js` は `{ }` ブロックで囲んでいる）
 - `assets/css/style.css` 全ページ共通のスタイル
