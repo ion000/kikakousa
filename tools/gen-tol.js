@@ -123,3 +123,26 @@ ${footer}
   fs.writeFileSync(path.join(dir, 'index.html'), html);
   console.log('tol/' + c.id + '/index.html', title.length);
 }
+
+/* 図鑑トップ（index.html）の「4つの種類と14の記号」と「14種類の一覧」を、C から作って書き込む */
+{
+  const CATD = {
+    '形状公差': 'データムを使わず、形そのもの（まっすぐ・平ら・丸い など）を決めます。輪郭度はデータムを付けると、向きや位置も決めます。',
+    '姿勢公差': 'データムに対する向き（平行・直角・決めた角度）を決めます。',
+    '位置公差': 'データムに対する位置（決めた位置・同じ軸・左右対称）を決めます。',
+    '振れ公差': 'データム軸のまわりに回したときの、ぶれの大きさを決めます。',
+  };
+  const cats = [...new Set(C.map(c => c.cat))];
+  const catsHtml = '<div class="kc">' + cats.map(g => `<div class="kc-g"><b>${g}</b><p>${CATD[g]}</p><ul>` +
+    C.filter(c => c.cat == g).map(c => `<li><a href="tol/${c.id}/index.html">${sv(c.id)}${c.nm}</a></li>`).join('') + '</ul></div>').join('') + '</div>';
+  const table = C.map(c => `<tr><td data-l="分類">${c.cat}</td><td data-l="記号">${sv(c.id)}</td><td data-l="名称"><b><a href="tol/${c.id}/index.html">${c.nm}</a></b></td><td data-l="データム">${c.ds}</td><td data-l="公差域">${c.zs}</td></tr>`).join('\n');
+  const put = (src, key, body) => {
+    const a = `<!-- gen-tol:${key}:start -->`, b = `<!-- gen-tol:${key}:end -->`, i = src.indexOf(a), j = src.indexOf(b);
+    if (i < 0 || j < 0) throw new Error('marker ' + key);
+    return src.slice(0, i + a.length) + '\n' + body + '\n' + src.slice(j);
+  };
+  let t = fs.readFileSync(path.join(R, 'index.html'), 'utf8');
+  t = put(put(t, 'cats', catsHtml), 'table', table);
+  fs.writeFileSync(path.join(R, 'index.html'), t);
+  console.log('index.html（種類ごとの記号、一覧表）');
+}

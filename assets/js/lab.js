@@ -89,7 +89,7 @@ if(!C.find(c=>c.id==cur))cur='straight';
 const groups=[...new Set(C.map(c=>c.cat))];
 if($('#pick'))$('#pick').innerHTML=groups.map(g=>`<div class="grp"><h3>${g}</h3><div class="bs">${C.filter(c=>c.cat==g).map(c=>`<button type="button" class="k" id="k-${c.id}" data-id="${c.id}" aria-pressed="false">${sv(c.id)}${c.nm}</button>`).join('')}</div></div>`).join('');
 if($('#bfs'))$('#bfs').innerHTML=sv('pos');
-if($('#tb'))$('#tb').innerHTML=C.map(c=>`<tr><td data-l="分類">${c.cat}</td><td data-l="記号">${sv(c.id)}</td><td data-l="名称"><b><a href="tol/${c.id}/index.html">${c.nm}</a></b></td><td data-l="データム">${c.ds}</td><td data-l="公差域">${c.zs}</td></tr>`).join('');
+/* 14種類の一覧表（#tb）は tools/gen-tol.js が index.html に直接書く（検索エンジンが読めるように） */
 const s=$('#sv'),fig=$('#fig'),tt=$('#tt'),ee=$('#ee');
 const draw2=()=>{const W=fig.clientWidth,H=fig.clientHeight,k=Math.min(500,H*1.2),t=+tt.value,e=+ee.value;s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=D[cur](W,H,t*k,e*k,t,k);
 if(cur!='flat'&&cur!='sprof'&&s.querySelector('.o,.o2')){const ns='http://www.w3.org/2000/svg',m=document.createElementNS(ns,'mask'),r=document.createElementNS(ns,'rect');m.id='mz';m.setAttribute('maskUnits','userSpaceOnUse');for(const [a,v] of [['x',0],['y',0],['width',W],['height',H]]){m.setAttribute(a,v);r.setAttribute(a,v)}r.setAttribute('fill','#fff');m.append(r);s.querySelectorAll('.z').forEach(z=>{const c=z.cloneNode();c.removeAttribute('class');c.removeAttribute('style');c.setAttribute('fill','#000');m.append(c)});s.prepend(m);s.querySelectorAll('.o,.o2').forEach(o=>o.setAttribute('mask','url(#mz)'))}};
