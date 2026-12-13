@@ -10,9 +10,9 @@
 - `parts/index.html` 部品で見る図面の指示例（7部品）
 - `datum/index.html` なぜデータムが必要なのか（6自由度、データムの順番、測定のばらつき、公差域の向き、軸・穴のデータム）
 - `mistakes/index.html` 間違えやすい指示の例（間違いと正しい指示の図を並べる）
-- `contact/index.html` お問い合わせ（Formspree に送信。フォームIDは `form#cf` の `data-id`（いまは `xbgydabq`、送り先は vizmock 用の Gmail）。空なら送信ボタンを止めて「準備中」を出す）。各ページのフッターからリンクする
+- お問い合わせは `ion000/vizmock` の共通のページ（`vizmock.com/contact/`）。各ページのフッターから `contact/index.html?site=kikakousa` へ相対パスでリンクする（図鑑トップなら `../contact/...`、`tol/<id>/` なら `../../../contact/...`）。`?site=kikakousa` で「どのサイトについて」が図鑑になる。古い `/kikakousa/contact/` は `_redirects` で転送する
 - `assets/js/common.js` 共通の部品（SVG生成 `S`/`sv`、記入枠 `fcf`、データム `dat`、TED `ted`、矢印・寸法、3D形状 `pr`/`cx3`、Ⓜ表示 `fixM`）
-- `assets/js/lab.js` / `parts.js` / `datum.js` / `mmc.js` / `mistakes.js` / `contact.js` 各ページのJS（`datum.js`・`mmc.js`・`mistakes.js`・`contact.js` は `{ }` ブロックで囲んでいる）
+- `assets/js/lab.js` / `parts.js` / `datum.js` / `mmc.js` / `mistakes.js` 各ページのJS（`datum.js`・`mmc.js`・`mistakes.js` は `{ }` ブロックで囲んでいる）
 - `assets/css/style.css` 全ページ共通のスタイル
 - `assets/img/og/*.jpg` SNS で共有したときの画像（1200×630）。`node tools/gen-og.js`（Playwright）で作る。題名や公差を変えたら作り直す（入り口・プロフィールの画像は `ion000/vizmock` の `public/og.jpg`）
 - `tools/` 開発用のスクリプト（公開しない）：`gen-tol.js`・`gen-og.js`・`mkpreview.py`
@@ -40,7 +40,7 @@
 - ドメインは `vizmock.com`（Cloudflare で取得）。サイトごとにリポジトリと Worker を分けている：`vizmock.com/` の入り口・プロフィール・共通のお問い合わせ・404・sitemap.xml は `ion000/vizmock`（Worker「vizmock」、カスタムドメイン `vizmock.com`）、`vizmock.com/kikakousa/` がこの図鑑。分け方の表は `ion000/vizmock` の CLAUDE.md にある。
 - 表面粗さの決め方は別のリポジトリ `ion000/arasa`（Worker「arasa」、ルート `vizmock.com/arasa*`）で公開している。このリポジトリでは扱わない。
 - 公開は Cloudflare Workers（静的アセット、GitHub と連携して `main` へのプッシュで自動公開）。設定は `wrangler.jsonc`。Worker（名前 `kikakousa`）には、ダッシュボードでルート `vizmock.com/kikakousa*` をつないでいる（ルートは同じホスト名のカスタムドメインより優先される）。
-- 公開するファイルは `build.sh` で `dist/kikakousa/` に並べる（Worker は URL のパスをそのまま受け取るため）。CLAUDE.md などは公開しない。ページのフォルダを足したら `build.sh` にも足す。
+- 公開するファイルは `build.sh` で `dist/kikakousa/` に並べる（Worker は URL のパスをそのまま受け取るため）。`_redirects` は `dist/` に置く（古い URL の転送）。CLAUDE.md などは公開しない。ページのフォルダを足したら `build.sh` にも足す。
 - 図鑑の `404.html` は `<base href="/kikakousa/">`。GitHub Pages でも vizmock.com でも同じパスなので、そのまま動く。
 - canonical と og:url は `https://vizmock.com/kikakousa/...`。検索エンジンに出す sitemap は `https://vizmock.com/sitemap.xml`（`ion000/vizmock` が持つ索引）で、図鑑のページはこのリポジトリの `sitemap.xml`（`https://vizmock.com/kikakousa/sitemap.xml`）に書く。
 - 古い `ion000.github.io/kikakousa/` からは、各ページの head で `https://vizmock.com` ＋ 同じパスへ転送する（パスとハッシュを引き継ぐ）。

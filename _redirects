@@ -1,0 +1,4 @@
+# 図鑑のお問い合わせは、vizmock の共通のページ（/contact/）にまとめた。古い URL から転送する
+/kikakousa/contact /contact/?site=kikakousa 301
+/kikakousa/contact/ /contact/?site=kikakousa 301
+/kikakousa/contact/index.html /contact/?site=kikakousa 301
