@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* 幾何公差ビジュアル図鑑  © 2026 Kazuki Suzawa. All rights reserved. */
 /* SNS で共有したときの画像（OGP 画像、1200×630）を Playwright で作る。
-   出力：assets/img/og/*.png（図鑑のページ）と _root/og.jpg（vizmock.com の入り口・プロフィール）
+   出力：assets/img/og/*.jpg（図鑑のページ）。入り口・プロフィールの og.jpg は ion000/vizmock の public/og.jpg
    使い方：node tools/gen-og.js（Playwright が使える環境で） */
 const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
@@ -27,7 +27,6 @@ const page = ({ kicker, title, sub, art, small = false }) => `<!DOCTYPE html><ht
 
 const K = '幾何公差ビジュアル図鑑';
 const jobs = [
-  ['_root/og.jpg', { kicker: 'vizmock', title: '機械設計を、<br>動く図で。', sub: '図面の記号や設計の考え方を、<br>動かせる図で確かめられるサイト', art: zone }],
   ['assets/img/og/top.jpg', { kicker: 'vizmock ｜ 図鑑', title: K, sub: '14種類の幾何公差を、公差域と<br>実際の形を重ねた図で解説', art: zone, small: true }],
   ['assets/img/og/datum.jpg', { kicker: K, title: 'データムとは', sub: 'なぜ必要か、順番の意味を<br>動く図で解説', art: datum }],
   ['assets/img/og/mmc.jpg', { kicker: K, title: '最大実体公差<br>方式とは', sub: '穴が大きいほど位置ずれを<br>許せるしくみを図で解説', art: mmc, small: true }],
