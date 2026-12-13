@@ -15,7 +15,7 @@
 - `assets/js/lab.js` / `parts.js` / `datum.js` / `mmc.js` / `mistakes.js` / `contact.js` 各ページのJS（`datum.js`・`mmc.js`・`mistakes.js`・`contact.js` は `{ }` ブロックで囲んでいる）
 - `assets/css/style.css` 全ページ共通のスタイル
 - `assets/img/og/*.jpg`・`_root/og.jpg` SNS で共有したときの画像（1200×630）。`node tools/gen-og.js`（Playwright）で作る。題名や公差を変えたら作り直す
-- `tools/` 開発用のスクリプト（公開しない）：`gen-tol.js`・`gen-og.js`・`mkpreview.py`・`add-arasa.js`
+- `tools/` 開発用のスクリプト（公開しない）：`gen-tol.js`・`gen-og.js`・`mkpreview.py`
 
 ## 決まりごと
 
@@ -38,7 +38,7 @@
 ## 独自ドメイン（vizmock.com）
 
 - ドメインは `vizmock.com`（Cloudflare で取得）。フォルダの形で公開する：`vizmock.com/` に入り口、`vizmock.com/kikakousa/` にこの図鑑。ほかのツールはあとで `vizmock.com/link/` などに足す。
-- 表面粗さの決め方（別のリポジトリ `ion000/arasa` の `index.html` 1ファイル）は `vizmock.com/arasa/` で公開する。`build.sh` が公開のたびに arasa を `git clone` し、`tools/add-arasa.js` で題名・canonical・description・OGP・構造化データと「vizmock のトップへ」のリンクを足した写しを `dist/arasa/` に置く（arasa 側のファイルは変えない）。取ってこられなければ公開を止める。arasa の更新は自動で反映する：`.github/workflows/sync-arasa.yml`（GitHub Actions）が15分ごとに arasa の最新の版を調べ、`arasa.ref` と違えば `arasa.ref` を書き換えて main にコミットする（コミットするのは github-actions[bot]）。main にコミットが入ると Cloudflare が公開し直し、`build.sh` は `arasa.ref` の版を使う。すぐ反映したいときは、GitHub の Actions で「Run workflow」。main にプッシュする前に `git pull` して、bot のコミットを取り込む。入り口とプロフィールの一覧にも載せている。
+- 表面粗さの決め方は別のリポジトリ `ion000/arasa`（Worker「arasa」、ルート `vizmock.com/arasa*`）で公開している。このリポジトリでは扱わない。
 - 公開は Cloudflare Workers（静的アセット、GitHub と連携して `main` へのプッシュで自動公開）。設定は `wrangler.jsonc`。Worker（名前 `kikakousa`）には、ダッシュボードでカスタムドメイン `vizmock.com`（ドメイン全体）をつないでいる。DNS と証明書は Cloudflare が自動で用意する。ほかのツールを別の Worker で足すときは、つなぎ方（ルートなど）を見直す。
 - 公開するファイルは `build.sh` で `dist/` に並べる：`_root/` の中身（入り口 `index.html`、プロフィール `profile/`、共通スタイル `vm.css`、404・robots.txt・sitemap.xml）を `dist/` に、図鑑のファイルを `dist/kikakousa/` に。CLAUDE.md などは公開しない。ページのフォルダを足したら `build.sh` と `_root/sitemap.xml` にも足す。`_root/` は GitHub Pages では公開されない（`_` で始まるフォルダは Jekyll が除外する）。
 - 図鑑の `404.html` は `<base href="/kikakousa/">`。GitHub Pages でも vizmock.com でも同じパスなので、そのまま動く。
