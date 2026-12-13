@@ -1,0 +1,37 @@
+# 表面粗さの決め方（ion000/arasa）が更新されたら、vizmock.com を公開し直す。
+# 15分ごとに arasa の最新の版を調べ、arasa.ref と違っていれば arasa.ref を書き換えて main にコミットする。
+# main にコミットが入ると、Cloudflare（GitHub と連携した Worker）が公開し直し、build.sh が最新の arasa を取ってくる。
+# すぐに反映したいときは、GitHub の Actions の画面でこのワークフローを選び「Run workflow」を押す。
+name: arasa の更新を反映する
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sync-arasa
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: arasa の最新の版を調べて、変わっていたら記録する
+        run: |
+          set -e
+          new=$(git ls-remote https://github.com/ion000/arasa HEAD | cut -f1)
+          old=$(cat arasa.ref 2>/dev/null || true)
+          echo "arasa: $old -> $new"
+          if [ -z "$new" ] || [ "$new" = "$old" ]; then
+            echo "変わっていないので、何もしない"
+            exit 0
+          fi
+          echo "$new" > arasa.ref
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add arasa.ref
+          git commit -m "arasa の更新を反映（${new:0:7}）"
+          git push origin HEAD:main
