@@ -33,12 +33,12 @@
 - `node --check assets/js/*.js` で構文チェック。
 - `python3 -m http.server` で開き、Playwright で PC（幅1200）とスマホ（幅390）のスクリーンショットを撮って確認する。
 - 文字と線の重なりは `getPointAtLength` で線をたどり、`<text>` の範囲に入る点を検出する。
-- ページを変更したら、言われなくてもプレビューのページ（claude.ai のアーティファクト、slug `3f479aa1-74fa-445a-8053-09adc28f8118`、題名「vizmock（プレビュー）」）も更新する。`python3 tools/mkpreview.py <出力フォルダ>` で本番の vizmock.com と同じ並び（一番上に入り口とプロフィール、`kikakousa/` に図鑑、`arasa/` に表面粗さの決め方、`machining/` に機械加工ビジュアル図鑑）のファイルを作り、変わったファイルを上げる（並びを変えたときは mode replace で全部）。入り口などは `ion000/vizmock`・`ion000/arasa`・`ion000/machining` のファイルを使うので、このリポジトリと同じフォルダに `vizmock`・`arasa`・`machining` として clone しておく（別の場所なら引数で渡す）。図鑑以外の絶対パスは、このスクリプトが相対パスに置き換える。LICENSE・robots.txt・sitemap.xml は上げない。
+- ページを変更したら、言われなくてもプレビューのページ（claude.ai のアーティファクト、slug `3f479aa1-74fa-445a-8053-09adc28f8118`、題名「vizmock（プレビュー）」）も更新する。`python3 tools/mkpreview.py <出力フォルダ>` で本番の vizmock.com と同じ並び（一番上に入り口とプロフィール、`kikakousa/` に図鑑、`arasa/` に表面粗さNAVI、`machining/` に機械加工ビジュアル図鑑）のファイルを作り、変わったファイルを上げる（並びを変えたときは mode replace で全部）。入り口などは `ion000/vizmock`・`ion000/arasa`・`ion000/machining` のファイルを使うので、このリポジトリと同じフォルダに `vizmock`・`arasa`・`machining` として clone しておく（別の場所なら引数で渡す）。図鑑以外の絶対パスは、このスクリプトが相対パスに置き換える。LICENSE・robots.txt・sitemap.xml は上げない。
 
 ## 独自ドメイン（vizmock.com）
 
 - ドメインは `vizmock.com`（Cloudflare で取得）。サイトごとにリポジトリと Worker を分けている：`vizmock.com/` の入り口・プロフィール・共通のお問い合わせ・404・sitemap.xml は `ion000/vizmock`（Worker「vizmock」、カスタムドメイン `vizmock.com`）、`vizmock.com/kikakousa/` がこの図鑑。分け方の表は `ion000/vizmock` の CLAUDE.md にある。
-- 表面粗さの決め方は別のリポジトリ `ion000/arasa`（Worker「arasa」、ルート `vizmock.com/arasa*`）で公開している。このリポジトリでは扱わない。
+- 表面粗さNAVIは別のリポジトリ `ion000/arasa`（Worker「arasa」、ルート `vizmock.com/arasa*`）で公開している。このリポジトリでは扱わない。
 - 公開は Cloudflare Workers（静的アセット、GitHub と連携して `main` へのプッシュで自動公開）。設定は `wrangler.jsonc`。Worker（名前 `kikakousa`）には、ダッシュボードでルート `vizmock.com/kikakousa*` をつないでいる（ルートは同じホスト名のカスタムドメインより優先される）。
 - 公開するファイルは `build.sh` で `dist/kikakousa/` に並べる（Worker は URL のパスをそのまま受け取るため）。`_redirects` は `dist/` に置く（古い URL の転送）。CLAUDE.md などは公開しない。ページのフォルダを足したら `build.sh` にも足す。
 - 図鑑の `404.html` は `<base href="/kikakousa/">`。GitHub Pages でも vizmock.com でも同じパスなので、そのまま動く。

@@ -4,7 +4,7 @@
 使い方: python3 tools/mkpreview.py <出力フォルダ> [<ion000/vizmock の public>] [<ion000/arasa のフォルダ>] [<ion000/machining のフォルダ>]
 
 - 一番上に入り口とプロフィール（ion000/vizmock の public/。省略時は、このリポジトリと並べて置いた ../vizmock/public）、
-  kikakousa/ に図鑑（build.sh で作った dist/kikakousa/）、arasa/ に表面粗さの決め方（ion000/arasa の build.sh で作った dist/arasa/。
+  kikakousa/ に図鑑（build.sh で作った dist/kikakousa/）、arasa/ に表面粗さNAVI（ion000/arasa の build.sh で作った dist/arasa/。
   省略時は ../arasa。見つからなければ入れない）、machining/ に機械加工ビジュアル図鑑（ion000/machining の build.sh で作った dist/machining/。
   省略時は ../machining。見つからなければ入れない）を並べる。
 - 図鑑以外のページは `/kikakousa/...` のような絶対パスなので、プレビューの中で開けるよう相対パスに置き換える。
