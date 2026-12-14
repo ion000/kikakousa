@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """プレビュー（claude.ai のアーティファクト）に上げるファイルを、本番の vizmock.com と同じ並びで作る。
 
-使い方: python3 tools/mkpreview.py <出力フォルダ> [<ion000/vizmock の public>] [<ion000/arasa のフォルダ>]
+使い方: python3 tools/mkpreview.py <出力フォルダ> [<ion000/vizmock の public>] [<ion000/arasa のフォルダ>] [<ion000/machining のフォルダ>]
 
 - 一番上に入り口とプロフィール（ion000/vizmock の public/。省略時は、このリポジトリと並べて置いた ../vizmock/public）、
   kikakousa/ に図鑑（build.sh で作った dist/kikakousa/）、arasa/ に表面粗さの決め方（ion000/arasa の build.sh で作った dist/arasa/。
-  省略時は ../arasa。見つからなければ入れない）を並べる。
+  省略時は ../arasa。見つからなければ入れない）、machining/ に機械加工ビジュアル図鑑（ion000/machining の build.sh で作った dist/machining/。
+  省略時は ../machining。見つからなければ入れない）を並べる。
 - 図鑑以外のページは `/kikakousa/...` のような絶対パスなので、プレビューの中で開けるよう相対パスに置き換える。
   フォルダで終わるリンクには index.html を付ける。
 - 一番上の index.html の <title> の直後に <meta name="claude:search"> を足す（プレビューだけ。リポジトリには入れない）。
@@ -17,6 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.abspath(sys.argv[1])
 TOP = os.path.abspath(sys.argv[2]) if len(sys.argv) > 2 else os.path.join(os.path.dirname(ROOT), 'vizmock', 'public')
 ARASA = os.path.abspath(sys.argv[3]) if len(sys.argv) > 3 else os.path.join(os.path.dirname(ROOT), 'arasa')
+MACH = os.path.abspath(sys.argv[4]) if len(sys.argv) > 4 else os.path.join(os.path.dirname(ROOT), 'machining')
 SEARCH = ('<meta name="claude:search" content="機械設計の考え方を動く図で学べるサイト vizmock のプレビュー。'
           '幾何公差ビジュアル図鑑（14種類の公差、データム、TED、最大実体公差方式、部品の図面例、間違えやすい指示の例）と、'
           'プロフィールのページを見られる。公差域と実際の形を重ねた図を、スライダーやドラッグで動かして確かめられる。">')
@@ -32,6 +34,9 @@ shutil.copytree(os.path.join(ROOT, 'dist', 'kikakousa'), os.path.join(OUT, 'kika
 if os.path.isfile(os.path.join(ARASA, 'build.sh')):
     subprocess.run(['sh', 'build.sh'], cwd=ARASA, check=True)
     shutil.copytree(os.path.join(ARASA, 'dist', 'arasa'), os.path.join(OUT, 'arasa'))
+if os.path.isfile(os.path.join(MACH, 'build.sh')):
+    subprocess.run(['sh', 'build.sh'], cwd=MACH, check=True)
+    shutil.copytree(os.path.join(MACH, 'dist', 'machining'), os.path.join(OUT, 'machining'))
 for f in ['404.html', os.path.join('kikakousa', '404.html')]:
     p = os.path.join(OUT, f)
     if os.path.exists(p):
@@ -53,7 +58,7 @@ def conv(s, up):
     return re.sub(r'(href|src)="([^"]*)"', fix, s)
 
 
-# 図鑑以外のページ（入り口・プロフィール・お問い合わせ・表面粗さ）
+# 図鑑以外のページ（入り口・プロフィール・お問い合わせ・表面粗さ・機械加工ビジュアル図鑑）
 for dp, dn, fn in os.walk(OUT):
     if os.path.relpath(dp, OUT).split(os.sep)[0] == 'kikakousa':
         continue

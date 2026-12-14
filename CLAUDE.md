@@ -33,7 +33,7 @@
 - `node --check assets/js/*.js` で構文チェック。
 - `python3 -m http.server` で開き、Playwright で PC（幅1200）とスマホ（幅390）のスクリーンショットを撮って確認する。
 - 文字と線の重なりは `getPointAtLength` で線をたどり、`<text>` の範囲に入る点を検出する。
-- ページを変更したら、言われなくてもプレビューのページ（claude.ai のアーティファクト、slug `3f479aa1-74fa-445a-8053-09adc28f8118`、題名「vizmock（プレビュー）」）も更新する。`python3 tools/mkpreview.py <出力フォルダ>` で本番の vizmock.com と同じ並び（一番上に入り口とプロフィール、`kikakousa/` に図鑑、`arasa/` に表面粗さの決め方）のファイルを作り、変わったファイルを上げる（並びを変えたときは mode replace で全部）。入り口などは `ion000/vizmock` と `ion000/arasa` のファイルを使うので、このリポジトリと同じフォルダに `vizmock`・`arasa` として clone しておく（別の場所なら引数で渡す）。図鑑以外の絶対パスは、このスクリプトが相対パスに置き換える。LICENSE・robots.txt・sitemap.xml は上げない。
+- ページを変更したら、言われなくてもプレビューのページ（claude.ai のアーティファクト、slug `3f479aa1-74fa-445a-8053-09adc28f8118`、題名「vizmock（プレビュー）」）も更新する。`python3 tools/mkpreview.py <出力フォルダ>` で本番の vizmock.com と同じ並び（一番上に入り口とプロフィール、`kikakousa/` に図鑑、`arasa/` に表面粗さの決め方、`machining/` に機械加工ビジュアル図鑑）のファイルを作り、変わったファイルを上げる（並びを変えたときは mode replace で全部）。入り口などは `ion000/vizmock`・`ion000/arasa`・`ion000/machining` のファイルを使うので、このリポジトリと同じフォルダに `vizmock`・`arasa`・`machining` として clone しておく（別の場所なら引数で渡す）。図鑑以外の絶対パスは、このスクリプトが相対パスに置き換える。LICENSE・robots.txt・sitemap.xml は上げない。
 
 ## 独自ドメイン（vizmock.com）
 
