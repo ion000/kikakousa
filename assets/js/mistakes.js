@@ -1,4 +1,4 @@
-/* 幾何公差ビジュアル図鑑  © 2026 Kazuki Suzawa. All rights reserved. */
+/* 幾何公差ビジュアル図鑑  © 2026 vizmock. All rights reserved. */
 /* 間違えやすい指示: 間違いと正しい指示の図を並べる */
 {
 const U=-Math.PI/2,DN=Math.PI/2;

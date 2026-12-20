@@ -1,4 +1,4 @@
-/* 幾何公差ビジュアル図鑑  © 2026 Kazuki Suzawa. All rights reserved. */
+/* 幾何公差ビジュアル図鑑  © 2026 vizmock. All rights reserved. */
 /* 最大実体公差方式: ゲージピンと穴の図、図面での指示例 */
 {
 $('#mfs').innerHTML=sv('pos');

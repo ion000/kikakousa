@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* 幾何公差ビジュアル図鑑  © 2026 Kazuki Suzawa. All rights reserved. */
+/* 幾何公差ビジュアル図鑑  © 2026 vizmock. All rights reserved. */
 /* SNS で共有したときの画像（OGP 画像、1200×630）を Playwright で作る。
    出力：assets/img/og/*.jpg（図鑑のページ）。入り口・プロフィールの og.jpg は ion000/vizmock の public/og.jpg
    使い方：node tools/gen-og.js（Playwright が使える環境で） */

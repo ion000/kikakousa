@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* 幾何公差ビジュアル図鑑  © 2026 Kazuki Suzawa. All rights reserved. */
+/* 幾何公差ビジュアル図鑑  © 2026 vizmock. All rights reserved. */
 /* 14種類の公差ごとのページ（tol/<id>/index.html）を作る。
    説明の文章は assets/js/lab.js の C（公差のデータ）と NT（図面の指示の説明）から、記号は common.js の S から取る。
    C や NT を変えたら、もう一度 `node tools/gen-tol.js` を実行する。 */

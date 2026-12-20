@@ -1,4 +1,4 @@
-/* 幾何公差ビジュアル図鑑  © 2026 Kazuki Suzawa. All rights reserved. */
+/* 幾何公差ビジュアル図鑑  © 2026 vizmock. All rights reserved. */
 /* 共通: 記号、図面の部品（記入枠・データム・矢印・寸法）、3Dの形状、Ⓜの表示 */
 const S={straight:['M2 12H22',''],flat:['M7 7H22L17 17H2Z',''],round:['M4,12a8,8 0 1,0 16,0a8,8 0 1,0 -16,0',''],cyl:['M6.5,12a5.5,5.5 0 1,0 11,0a5.5,5.5 0 1,0 -11,0M3 21L11 3M13 21L21 3',''],lprof:['M3 17A9 9 0 0 1 21 17',''],sprof:['M3 17A9 9 0 0 1 21 17Z',''],para:['M5 20L12 4M12 20L19 4',''],perp:['M12 3V20M3 20H21',''],angle:['M3 20H21M3 20L19 6',''],pos:['M6,12a6,6 0 1,0 12,0a6,6 0 1,0 -12,0M12 2V22M2 12H22',''],coax:['M3,12a9,9 0 1,0 18,0a9,9 0 1,0 -18,0M7.5,12a4.5,4.5 0 1,0 9,0a4.5,4.5 0 1,0 -9,0',''],sym:['M2 12H22M6 7H18M6 17H18',''],crun:['M4 20L17 7','M20 4L11 7L17 13Z'],trun:['M3 21H21M4 18L12 9M11 18L19 9','M14 7L8 9L12 13ZM21 7L15 9L19 13Z']};
 const sv=id=>`<svg class="sym" viewBox="0 0 24 24" aria-hidden="true"><path d="${S[id][0]}" fill="none" stroke="currentColor" stroke-width="1.8"/>${S[id][1]?`<path d="${S[id][1]}" fill="currentColor"/>`:''}</svg>`;

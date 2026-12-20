@@ -1,4 +1,4 @@
-/* 幾何公差ビジュアル図鑑  © 2026 Kazuki Suzawa. All rights reserved. */
+/* 幾何公差ビジュアル図鑑  © 2026 vizmock. All rights reserved. */
 /* 部品で見る図面の指示例 */
 const tg=(F,g)=>{for(const q of F)q.g=g;return F};
 const hcY=(x,z,y,r)=>{const p=[];for(let i=0;i<36;i++){const a=T*i/36;p.push([x+r*Math.cos(a),y,z+r*Math.sin(a)])}return p};

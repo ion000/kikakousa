@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-幾何公差ビジュアル図鑑（JIS B 0021 / ISO 1101）の静的サイト。`https://vizmock.com/kikakousa/` で公開している（Cloudflare Workers）。古い GitHub Pages（`ion000.github.io/kikakousa/`）は各ページの head のスクリプトで vizmock.com へ転送する。著作権表示は「Kazuki Suzawa」（All rights reserved）。
+幾何公差ビジュアル図鑑（JIS B 0021 / ISO 1101）の静的サイト。`https://vizmock.com/kikakousa/` で公開している（Cloudflare Workers）。古い GitHub Pages（`ion000.github.io/kikakousa/`）は各ページの head のスクリプトで vizmock.com へ転送する。著作権表示は「vizmock」（All rights reserved）。
 
 ## 構成
 

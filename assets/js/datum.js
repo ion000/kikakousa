@@ -1,4 +1,4 @@
-/* 幾何公差ビジュアル図鑑  © 2026 Kazuki Suzawa. All rights reserved. */
+/* 幾何公差ビジュアル図鑑  © 2026 vizmock. All rights reserved. */
 /* なぜデータムが必要か: 6自由度の3Dアニメーション、置き方でばらつく測定、公差域の向き、データムの順番 */
 {
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
