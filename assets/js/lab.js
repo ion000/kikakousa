@@ -180,7 +180,7 @@ $('#zi').addEventListener('click',()=>zoomAt(fig.clientWidth/2,fig.clientHeight/
 $('#vw').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||mode!='3')return;if(!mv.k)draw3();const v=b.dataset.v;if(v=='iso'){mv.k='';draw3();return}const V={fr:[0,0],sd:[-Math.PI/2,0],tp:[0,Math.PI/2-.001]}[v];mv.y=V[0];mv.b=V[1];draw3()});
 $('#m2').addEventListener('click',()=>setMode('2'));$('#m3').addEventListener('click',()=>setMode('3'));
 
-const pin=()=>ol('M80,110H300V150H80Z')+cl('M66,130H314')+dV(330,110,150,'φ10');
+const pin=()=>ol('M80,110H300V150H80Z')+cl('M66,130H314')+ex2(304,110,336,110)+ex2(304,150,336,150)+dV(330,110,150,'φ10');
 const arcP='M70,190V150A150,150 0 0,1 310,150V190Z';
 const shaft=()=>ol('M50,110H110V170H50Z')+ol('M110,80H270V200H110Z')+ol('M270,110H330V170H270Z')+cl('M38,140H342')+`<path class="ld" style="stroke-width:.8" d="M80,110V170M300,110V170"/>`+hd(80,110,-Math.PI/2)+hd(300,110,-Math.PI/2)+dat(80,170,0,'A')+dat(300,170,0,'B');
 const D2={
@@ -188,8 +188,8 @@ straight:()=>pin()+fcf(150,40,'straight','0.02',[])+lead([150,52],[120,52],[120,
 flat:()=>ol('M70,120H310V170H70Z')+fcf(170,50,'flat','0.05',[])+lead([170,62],[130,62],[130,120]),
 round:()=>ol('M220,95H350V175H220Z')+cl('M210,135H360')+ol(circ(110,135,50))+cl('M50,135H170M110,75V195')+fcf(185,48,'round','0.01',[])+lead([185,60],[145.4,99.6]),
 cyl:()=>pin()+fcf(150,40,'cyl','0.01',[])+lead([150,52],[120,52],[120,110]),
-lprof:()=>ol(arcP)+dH(70,310,215,'120',1)+ex2(70,190,70,222)+ex2(310,190,310,222)+ted(300,70,'R150')+lead([284,82],[270,113.1])+fcf(230,30,'lprof','0.1',[])+lead([230,42],[150,42],[150,95.4]),
-sprof:()=>ol(arcP)+ted(300,70,'R150')+lead([284,82],[270,113.1])+fcf(230,30,'sprof','0.1',['A'])+lead([230,42],[150,42],[150,95.4])+dat(130,190,0,'A'),
+lprof:()=>ol(arcP)+dH(70,310,215,'120',1)+ex2(70,190,70,222)+ex2(310,190,310,222)+ted(300,70,'R75')+lead([284,82],[270,113.1])+fcf(230,30,'lprof','0.1',[])+lead([230,42],[150,42],[150,95.4]),
+sprof:()=>ol(arcP)+ted(300,70,'R75')+lead([284,82],[270,113.1])+fcf(230,30,'sprof','0.1',['A'])+lead([230,42],[150,42],[150,95.4])+dat(130,190,0,'A'),
 para:()=>ol('M70,100H310V170H70Z')+fcf(180,40,'para','0.02',['A'])+lead([180,52],[150,52],[150,100])+dat(130,170,0,'A'),
 perp:()=>ol('M60,190H320V160H230V60H200V160H60Z')+fcf(60,88,'perp','0.03',['A'])+lead([60+fw('0.03',['A']),100],[200,100])+dat(110,190,0,'A'),
 angle:()=>ol('M60,190H320V56L140,160H60Z')+ex2(140,160,235,160)+`<path class="ld" style="stroke-width:.8" d="M210,160A70,70 0 0,0 200.6,125"/>`+ted(232,140,'30°')+fcf(56,32,'angle','0.05',['A'])+lead([56+fw('0.05',['A']),44],[200,44],[230,108])+dat(100,190,0,'A'),
@@ -317,7 +317,7 @@ s+=`<path class="a" d="${P(pts)}"/>`+OUT(pts,D.map((d,i)=>Math.max(Math.abs(d)-T
 const CF=[['sprof','0.2',['A'],'var(--zone)'],['para','0.1',['A'],'var(--c2)'],['flat','0.04',[],'var(--c3)']];CF.forEach((q,i)=>{const y=10+24*i,w2=fw(q[1],q[2]);s+=fcf(300,y,q[0],q[1],q[2])+`<rect x="300" y="${y}" width="${w2}" height="24" fill="${q[3]}" fill-opacity=".16" pointer-events="none"/><rect x="289" y="${y}" width="8" height="24" fill="${q[3]}"/>`});s+=lead([350,82],[350,py(D[Math.round(NS*(350-X0)/(X1-X0))])]);
 s+=ex2(X1+4,Y0,500,Y0)+ex2(X1+4,YB,500,YB)+dV(494,Y0,YB,'20',1)+dat(220,YB,0,'A');
 sv2.innerHTML=s;
-const row=(id,v,ds,val,lim,c)=>{const ok=val<=lim+1e-9;return`<div class="cr" style="--cc:${c}"><span class="frame">${sv(id)}<span>${v}</span>${ds.map(d=>`<span>${d}</span>`).join('')}</span><span>${val.toFixed(3)} mm<small>　公差 ${lim}</small></span><span class="bd ${ok?'ok':'ng'}">${ok?'合格':'不合格'}</span></div>`};
+const row=(id,v,ds,val,lim,c)=>{const ok=val<=lim+1e-9;return`<div class="cr" style="--cc:${c}"><span class="frame"><span>${sv(id)}</span><span>${v}</span>${ds.map(d=>`<span>${d}</span>`).join('')}</span><span>${val.toFixed(3)} mm<small>　公差 ${lim}</small></span><span class="bd ${ok?'ok':'ng'}">${ok?'合格':'不合格'}</span></div>`};
 $('#crs').innerHTML=row('sprof','0.2',['A'],vP,TP,'var(--zone)')+row('para','0.1',['A'],vA,TA,'var(--c2)')+row('flat','0.04',[],vF,TF,'var(--c3)');
 $('#cofo').textContent=mm2(o);$('#ctlo').textContent=t.toFixed(3)+' mm';$('#cwvo').textContent=a.toFixed(3)+' mm'};
 [of,tl,wv].forEach(e=>e.addEventListener('input',cdraw));
